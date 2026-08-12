@@ -1,0 +1,3 @@
+interface:
+  display_name: "Gray Apply"
+  short_description: "Apply approved gray changes"

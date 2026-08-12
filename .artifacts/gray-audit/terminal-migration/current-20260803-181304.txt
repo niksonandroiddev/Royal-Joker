@@ -1,0 +1,575 @@
+Dump time : 2026-08-03 06:13:05.030
+WINDOW MANAGER WINDOWS (dumpsys window windows)
+  Window #0 Window{f4ada87 u0 Меню специальных возможностей}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{dbe2462 2302:1000} mClient=android.os.BinderProxy@928cac6
+    mOwnerUid=1000 showForAllUsers=false package=com.android.settings appop=NONE
+    mAttrs={(0,0)(fillxwrap) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} disableCutout=false ty=2032 fmt=TRANSLUCENT
+      fl=NOT_TOUCH_MODAL LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR WATCH_OUTSIDE_TOUCH HARDWARE_ACCELERATED
+      pfl=USE_BLAST
+      bhv=DEFAULT
+      fitTypes=NAVIGATION_BARS CAPTION_BAR}
+    Requested w=-1 h=-1 mLayoutSeq=29154
+    mBaseLayer=311000 mSubLayer=0    mToken=WindowToken{eb2e82b type=2032 android.os.Binder@53fb87a}
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={0.0 ?mcc?mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined mInSplitScreen=false letterBoxed=false} ?fontWeightAdjustment themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/0}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,103][1080,2400] frame=[0,103][1080,2400] last=[0,103][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{6ad890e Меню специальных возможностей}:
+      mDrawState=NO_SURFACE       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #1 Window{ef68996 u0 pip-dismiss-overlay}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{3aadb78 2147:1000} mClient=android.os.BinderProxy@12ad43b
+    mOwnerUid=1000 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,893)(fillx1507) sim={adjust=pan} layoutInDisplayCutoutMode=always disableCutout=false ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN
+      pfl=SHOW_FOR_ALL_USERS USE_BLAST FIT_INSETS_CONTROLLED
+      bhv=DEFAULT}
+    Requested w=2400 h=1507 mLayoutSeq=29154
+    mBaseLayer=251000 mSubLayer=0    mToken=WindowToken{56ea0b1 type=2024 android.os.BinderProxy@12ad43b}
+    mViewVisibility=0x4 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={0.0 ?mcc?mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined mInSplitScreen=false letterBoxed=false} ?fontWeightAdjustment themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/0}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,893][1080,2400] last=[0,893][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{15a057b pip-dismiss-overlay}:
+      mDrawState=NO_SURFACE       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #2 Window{eb817d8 u0 NavigationBar0}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{3aadb78 2147:1000} mClient=android.os.BinderProxy@cdec2a7
+    mOwnerUid=1000 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillx130) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always disableCutout=false ty=NAVIGATION_BAR fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
+      pfl=COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+      bhv=DEFAULT
+ providedInternalInsets=null Insets{left=0, top=0, right=0, bottom=0} null null null null null null null null null null null null null null null null null null null null null null
+      paramsForRotation={(0,0)(fillx130) gr=BOTTOM CENTER_VERTICAL layoutInDisplayCutoutMode=always disableCutout=false ty=NAVIGATION_BAR fmt=TRANSLUCENT
+  fl=NOT_FOCUSABLE NOT_TOUCH_MODAL TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
+  pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+  bhv=DEFAULT
+ providedInternalInsets=null Insets{left=0, top=0, right=0, bottom=0} null null null null null null null null null null null null null null null null null null null null null null} {(0,0)(130xfill) gr=RIGHT CENTER_HORIZONTAL layoutInDisplayCutoutMode=always disableCutout=false ty=NAVIGATION_BAR fmt=TRANSLUCENT
+  fl=NOT_FOCUSABLE NOT_TOUCH_MODAL TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
+  pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+  bhv=DEFAULT
+ providedInternalInsets=null null null null null null null null null null null null null null null null null null null null null null null null} {(0,0)(fillx130) gr=BOTTOM CENTER_VERTICAL layoutInDisplayCutoutMode=always disableCutout=false ty=NAVIGATION_BAR fmt=TRANSLUCENT
+  fl=NOT_FOCUSABLE NOT_TOUCH_MODAL TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
+  pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+  bhv=DEFAULT
+ providedInternalInsets=null Insets{left=0, top=0, right=0, bottom=0} null null null null null null null null null null null null null null null null null null null null null null} {(0,0)(130xfill) gr=LEFT CENTER_HORIZONTAL layoutInDisplayCutoutMode=always disableCutout=false ty=NAVIGATION_BAR fmt=TRANSLUCENT
+  fl=NOT_FOCUSABLE NOT_TOUCH_MODAL TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
+  pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+  bhv=DEFAULT
+ providedInternalInsets=null null null null null null null null null null null null null null null null null null null null null null null null}}
+    Requested w=1080 h=130 mLayoutSeq=30036
+    mBaseLayer=241000 mSubLayer=0    mToken=WindowToken{d84f0c0 type=2019 android.os.BinderProxy@9b8bf66}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=true isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,2270][1080,2400] last=[0,2270][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    ContainerAnimator:
+      mLeash=Surface(name=Surface(name=eb817d8 NavigationBar0)/@0xe62c2c - animation-leash of insets_animation)/@0xeabb849 mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@116d02c
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=eb817d8 NavigationBar0)/@0xe62c2c - animation-leash of insets_animation)/@0xeabb849
+    WindowStateAnimator{4bf5bd6 NavigationBar0}:
+       mAnimationIsEntrance=true      mSurface=Surface(name=NavigationBar0)/@0xf97e57
+      Surface: shown=true layer=0 alpha=1.0 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0)
+      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+    mLastFreezeDuration=+349ms
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=true
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=true mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=true isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #3 Window{1d7715e u0 control_center}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{3aadb78 2147:1000} mClient=android.os.BinderProxy@c7467e0
+    mOwnerUid=1000 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillx0) sim={adjust=pan} layoutInDisplayCutoutMode=always disableCutout=false ty=STATUS_BAR_SUB_PANEL fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION USE_BLAST FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+      sysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+      bhv=DEFAULT}
+    Requested w=1080 h=2400 mLayoutSeq=25949
+    mBaseLayer=181000 mSubLayer=0    mToken=WindowToken{c76aa99 type=2017 android.os.BinderProxy@c7467e0}
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.6439 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{d037d44 control_center}:
+      mDrawState=NO_SURFACE       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+    mLastFreezeDuration=+34s834ms
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #4 Window{341f9fc u0 NotificationModalWindowManager}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{3aadb78 2147:1000} mClient=android.os.BinderProxy@bee2bce
+    mOwnerUid=1000 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillx0) sim={adjust=pan} layoutInDisplayCutoutMode=always disableCutout=false ty=STATUS_BAR_SUB_PANEL fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION USE_BLAST FIT_INSETS_CONTROLLED
+      sysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+      bhv=DEFAULT}
+    Requested w=-1 h=-1 mLayoutSeq=33
+    mBaseLayer=181000 mSubLayer=0    mToken=WindowToken{5159aef type=2017 android.os.BinderProxy@bee2bce}
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={0.0 ?mcc?mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined mInSplitScreen=false letterBoxed=false} ?fontWeightAdjustment themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/0}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,1200][1080,1200] last=[0,0][0,0] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{13f3e2d NotificationModalWindowManager}:
+      mDrawState=NO_SURFACE       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #5 Window{f7dd686 u0 NotificationShade}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{3aadb78 2147:1000} mClient=android.os.BinderProxy@4406ec8
+    mOwnerUid=1000 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=TOP CENTER_VERTICAL sim={adjust=resize} layoutInDisplayCutoutMode=always disableCutout=false ty=2040 fmt=TRANSLUCENT or=SCREEN_ORIENTATION_NOSENSOR if=INPUT_FEATURE_DISABLE_USER_ACTIVITY userActivityTimeout=10000
+      fl=TOUCHABLE_WHEN_WAKING ALT_FOCUSABLE_IM WATCH_OUTSIDE_TOUCH SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=STATUS_FORCE_SHOW_NAVIGATION USE_BLAST BEHAVIOR_CONTROLLED FIT_INSETS_CONTROLLED
+      bhv=SHOW_TRANSIENT_BARS_BY_SWIPE}
+    Requested w=1080 h=2400 mLayoutSeq=30036
+    mBaseLayer=171000 mSubLayer=0    mToken=WindowToken{7e04b61 type=2040 android.os.BinderProxy@e1cf36b}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=true isReadyForDisplay()=true canReceiveKeys()=true mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{ad5f62 NotificationShade}:
+      mSurface=Surface(name=NotificationShade)/@0x3316650
+      Surface: shown=true layer=0 alpha=1.0 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0)
+      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+    mLastFreezeDuration=+46m26s124ms
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=true
+    isVisible=true
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    Requested visibilities: ITYPE_NAVIGATION_BAR: invisible, ITYPE_EXTRA_NAVIGATION_BAR: invisible, ITYPE_LOCAL_NAVIGATION_BAR_1: invisible, ITYPE_LOCAL_NAVIGATION_BAR_2: invisible
+    wouldBeVisibleIfPolicyIgnored()=true isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #6 Window{b5ca378 u0 StatusBar}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{3aadb78 2147:1000} mClient=android.os.BinderProxy@46cf6e1
+    mOwnerUid=1000 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillx103) gr=TOP CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always disableCutout=false ty=STATUS_BAR fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=COLOR_SPACE_AGNOSTIC USE_BLAST FIT_INSETS_CONTROLLED
+      bhv=DEFAULT
+      paramsForRotation={(0,0)(fillx103) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always disableCutout=false ty=STATUS_BAR fmt=TRANSLUCENT
+  fl=NOT_FOCUSABLE SPLIT_TOUCH DRAWS_SYSTEM_BAR_BACKGROUNDS
+  pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+  bhv=DEFAULT} {(0,0)(fillx103) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always disableCutout=false ty=STATUS_BAR fmt=TRANSLUCENT
+  fl=NOT_FOCUSABLE SPLIT_TOUCH DRAWS_SYSTEM_BAR_BACKGROUNDS
+  pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+  bhv=DEFAULT} {(0,0)(fillx103) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always disableCutout=false ty=STATUS_BAR fmt=TRANSLUCENT
+  fl=NOT_FOCUSABLE SPLIT_TOUCH DRAWS_SYSTEM_BAR_BACKGROUNDS
+  pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+  bhv=DEFAULT} {(0,0)(fillx103) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always disableCutout=false ty=STATUS_BAR fmt=TRANSLUCENT
+  fl=NOT_FOCUSABLE SPLIT_TOUCH DRAWS_SYSTEM_BAR_BACKGROUNDS
+  pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+  bhv=DEFAULT}}
+    Requested w=1080 h=103 mLayoutSeq=30036
+    mBaseLayer=151000 mSubLayer=0    mToken=WindowToken{974a119 type=2000 android.os.BinderProxy@b2bd2eb}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=true isReadyForDisplay()=true canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,103] last=[0,0][1080,103] insetsChanged=false
+     surface=[0,0][0,0]
+    ContainerAnimator:
+      mLeash=Surface(name=Surface(name=b5ca378 StatusBar)/@0x59f77df - animation-leash of insets_animation)/@0x2b9e54e mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@82c3af5
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=b5ca378 StatusBar)/@0x59f77df - animation-leash of insets_animation)/@0x2b9e54e
+    WindowStateAnimator{67e9029 StatusBar}:
+       mAnimationIsEntrance=true      mSurface=Surface(name=StatusBar)/@0xc860fae
+      Surface: shown=true layer=0 alpha=1.0 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0)
+      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+    mLastFreezeDuration=+46m26s209ms
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=true
+    isVisible=true
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=true mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=true isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #7 Window{21c525 u0 InputMethod}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{28e0d58 4013:u0a10194} mClient=android.os.BinderProxy@780651c
+    mOwnerUid=10194 showForAllUsers=false package=com.google.android.inputmethod.latin appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} disableCutout=false ty=INPUT_METHOD fmt=TRANSPARENT wanim=0x1030056 receive insets ignoring z-order
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=USE_BLAST FIT_INSETS_CONTROLLED
+      bhv=DEFAULT
+      fitTypes=STATUS_BARS NAVIGATION_BARS
+      fitSides=LEFT TOP RIGHT}
+    Requested w=1080 h=2297 mLayoutSeq=29451
+    mIsImWindow=true mIsWallpaper=false mIsFloatingLayer=true
+    mBaseLayer=131000 mSubLayer=0    mToken=WindowToken{da13d38 type=2011 android.os.Binder@dbf359b}
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mForceHideNonSystemOverlayWindow=false
+    mGivenContentInsets=[0,2167][0,0] mGivenVisibleInsets=[0,2167][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    touchable region=null
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,103][1080,2400] display=[0,103][1080,2400] frame=[0,103][1080,2400] last=[0,103][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    ContainerAnimator:
+      mLeash=Surface(name=Surface(name=21c525 InputMethod)/@0xebcb708 - animation-leash of insets_animation)/@0x3235e50 mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@349f08a
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=21c525 InputMethod)/@0xebcb708 - animation-leash of insets_animation)/@0x3235e50
+    WindowStateAnimator{d4705e5 InputMethod}:
+       mAnimationIsEntrance=true      mDrawState=NO_SURFACE       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=false isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #8 Window{bea58f5 u0 com.miui.securitycenter/.FloatingWindow}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{95c27a1 3768:1000} mClient=android.os.BinderProxy@ef999df
+    mOwnerUid=1000 showForAllUsers=false package=com.miui.securitycenter appop=SYSTEM_ALERT_WINDOW
+    mAttrs={(0,0)(1015xwrap) vm=0.01375 gr=BOTTOM CENTER sim={adjust=pan} layoutInDisplayCutoutMode=always disableCutout=false ty=APPLICATION_OVERLAY fmt=TRANSPARENT wanim=0x7f130031
+      fl=DIM_BEHIND FULLSCREEN ALT_FOCUSABLE_IM WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED
+      pfl=USE_BLAST
+      vsysui=LAYOUT_FULLSCREEN
+      bhv=SHOW_TRANSIENT_BARS_BY_SWIPE
+      fitTypes=NAVIGATION_BARS CAPTION_BAR}
+    Requested w=1015 h=1372 mLayoutSeq=29968
+    mBaseLayer=111000 mSubLayer=0    mToken=WindowToken{ea2a62c type=2038 android.os.BinderProxy@ef999df}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mForceHideNonSystemOverlayWindow=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=true isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2270] display=[0,0][1080,2270] frame=[32,867][1047,2239] last=[32,867][1047,2239] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{281a6fb com.miui.securitycenter/.FloatingWindow}:
+       mAnimationIsEntrance=true      mSurface=Surface(name=com.miui.securitycenter/.FloatingWindow)/@0x623bf24
+      Surface: shown=false layer=0 alpha=1.0 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0)
+      mDrawState=HAS_DRAWN       mLastHidden=true
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=true isVisibleByPolicy()=false isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #9 Window{7f6cc7b u0 ShellDropTarget}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{3aadb78 2147:1000} mClient=android.os.BinderProxy@d6e3c0a
+    mOwnerUid=1000 showForAllUsers=true package=com.android.systemui appop=SYSTEM_ALERT_WINDOW
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always disableCutout=false ty=APPLICATION_OVERLAY fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE HARDWARE_ACCELERATED
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION USE_BLAST FIT_INSETS_CONTROLLED INTERCEPT_GLOBAL_DRAG_AND_DROP
+      bhv=DEFAULT}
+    Requested w=1080 h=2400 mLayoutSeq=16
+    mBaseLayer=111000 mSubLayer=0    mToken=WindowToken{aedf2f1 type=2038 android.os.BinderProxy@7e3babd}
+    mViewVisibility=0x4 mHaveFrame=true mObscured=false
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mForceHideNonSystemOverlayWindow=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={0.0 ?mcc?mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined mInSplitScreen=false letterBoxed=false} ?fontWeightAdjustment themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/0}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{f2778ba ShellDropTarget}:
+      mDrawState=NO_SURFACE       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=false isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #10 Window{c976a83 u0 com.monopoly.dream.idle.king/com.lilyxgame.c.MainActivity}:
+    mDisplayId=0 rootTaskId=415 mSession=Session{1fdc294 20723:u0a11090} mClient=android.os.BinderProxy@5a5ed32
+    mOwnerUid=11090 showForAllUsers=false package=com.monopoly.dream.idle.king appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=resize forwardNavigation} layoutInDisplayCutoutMode=always disableCutout=false ty=BASE_APPLICATION wanim=0x1030300
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST FIT_INSETS_CONTROLLED
+      vsysui=LAYOUT_STABLE
+      bhv=DEFAULT
+      fitSides=}
+    Requested w=-1 h=-1 mLayoutSeq=30034
+    mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{f1ed97a u0 com.monopoly.dream.idle.king/com.lilyxgame.c.MainActivity} t415}
+    mActivityRecord=ActivityRecord{f1ed97a u0 com.monopoly.dream.idle.king/com.lilyxgame.c.MainActivity} t415}
+    mAppDied=false    drawnStateEvaluated=false    mightAffectAllDrawn=true
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.1 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={0.0 ?mcc?mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined mInSplitScreen=false letterBoxed=false} ?fontWeightAdjustment themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/0}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{336c318 com.monopoly.dream.idle.king/com.lilyxgame.c.MainActivity}:
+      mDrawState=NO_SURFACE       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=false
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #11 Window{9137ce6 u0 GoogleDiscoverWindow}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{c85c4b 4216:u0a10188} mClient=android.os.BinderProxy@b050f41
+    mOwnerUid=10188 showForAllUsers=false package=com.miui.home appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=LEFT CENTER_HORIZONTAL sim={adjust=resize} layoutInDisplayCutoutMode=always disableCutout=false ty=DRAWN_APPLICATION fmt=TRANSPARENT wanim=0x1030300 alpha=0.0
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED TRANSLUCENT_STATUS DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST APPEARANCE_CONTROLLED FIT_INSETS_CONTROLLED
+      vsysui=LAYOUT_STABLE LAYOUT_FULLSCREEN
+      bhv=DEFAULT
+      fitSides=}
+    Requested w=1080 h=2400 mLayoutSeq=29964
+    mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{fe12da2 u0 com.miui.home/.launcher.Launcher} t2}
+    mActivityRecord=ActivityRecord{fe12da2 u0 com.miui.home/.launcher.Launcher} t2}
+    mAppDied=false    drawnStateEvaluated=true    mightAffectAllDrawn=true
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.133 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.133 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{c41997d GoogleDiscoverWindow}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+      mShownAlpha=0.0 mAlpha=0.0 mLastAlpha=0.0
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=false
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #12 Window{38802d1 u0 com.miui.home/com.miui.home.launcher.Launcher}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{f6a3362 2155:u0a10088} mClient=android.os.BinderProxy@c2fd86a
+    mOwnerUid=10088 showForAllUsers=false package=com.miui.home appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=nothing forwardNavigation} layoutInDisplayCutoutMode=shortEdges disableCutout=false ty=BASE_APPLICATION fmt=RGBA_8888 wanim=0x1030300
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED TRANSLUCENT_STATUS DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST FIT_INSETS_CONTROLLED
+      vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+      bhv=DEFAULT
+      fitSides=}
+    Requested w=1080 h=2400 mLayoutSeq=29964
+    mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{fe12da2 u0 com.miui.home/.launcher.Launcher} t2}
+    mActivityRecord=ActivityRecord{fe12da2 u0 com.miui.home/.launcher.Launcher} t2}
+    mAppDied=false    drawnStateEvaluated=true    mightAffectAllDrawn=true
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.133 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.133 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{3607ec8 com.miui.home/com.miui.home.launcher.Launcher}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=false
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #13 Window{a9ef896 u0 org.telegram.messenger/org.telegram.messenger.DefaultIcon}:
+    mDisplayId=0 rootTaskId=403 mSession=Session{6fce2c3 13354:u0a10263} mClient=android.os.BinderProxy@3c76bb1
+    mOwnerUid=10263 showForAllUsers=false package=org.telegram.messenger appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=resize forwardNavigation} layoutInDisplayCutoutMode=always disableCutout=false ty=BASE_APPLICATION wanim=0x1030300
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION FORCE_DRAW_STATUS_BAR_BACKGROUND USE_BLAST FIT_INSETS_CONTROLLED
+      vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+      bhv=DEFAULT
+      fitSides=}
+    Requested w=1080 h=2400 mLayoutSeq=29894
+    mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{79e7ce6 u0 org.telegram.messenger/.DefaultIcon} t403}
+    mActivityRecord=ActivityRecord{79e7ce6 u0 org.telegram.messenger/.DefaultIcon} t403}
+    mAppDied=false    drawnStateEvaluated=true    mightAffectAllDrawn=true
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.1 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.1 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=false isReadyForDisplay()=false canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{b93f3d4 org.telegram.messenger/org.telegram.messenger.DefaultIcon}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+    isVisible=false
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=false mRemoveOnExit=false canReceiveTouchInput()=false
+    wouldBeVisibleIfPolicyIgnored()=false isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #14 Window{8a6132d u0 com.miui.miwallpaper.wallpaperservice.MiuiKeyguardPictorialWallpaper}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{c888cc0 28837:u0a10111} mClient=android.os.BinderProxy@b1c8644
+    mOwnerUid=10111 showForAllUsers=false package=com.miui.miwallpaper appop=NONE
+    mAttrs={(0,0)(1080x2400) gr=TOP START CENTER layoutInDisplayCutoutMode=always disableCutout=false ty=WALLPAPER fmt=RGBX_8888 wanim=0x1030310 alpha=0.0
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS SCALED LAYOUT_INSET_DECOR
+      pfl=WANTS_OFFSET_NOTIFICATIONS USE_BLAST
+      bhv=DEFAULT}
+    Requested w=1080 h=2400 mLayoutSeq=30036
+    mIsImWindow=false mIsWallpaper=true mIsFloatingLayer=true
+    mBaseLayer=11000 mSubLayer=0    mToken=WallpaperWindowToken{a43b7c1 token=android.os.BinderProxy@b5650a8}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=true isReadyForDisplay()=true canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{48fd852 com.miui.miwallpaper.wallpaperservice.MiuiKeyguardPictorialWallpaper}:
+      mSurface=Surface(name=com.miui.miwallpaper.wallpaperservice.MiuiKeyguardPictorialWallpaper)/@0x860a072
+      Surface: shown=true layer=0 alpha=0.0 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0)
+      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+      mShownAlpha=0.0 mAlpha=0.0 mLastAlpha=0.0
+    mLastFreezeDuration=+46m26s51ms
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    mWallpaperX=0.0 mWallpaperY=0.5
+    mWallpaperZoomOut=0.0
+    isOnScreen=true
+    isVisible=true
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=true mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=true isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+  Window #15 Window{e3c6d7c u0 com.miui.miwallpaper.wallpaperservice.ImageWallpaper}:
+    mDisplayId=0 rootTaskId=1 mSession=Session{c888cc0 28837:u0a10111} mClient=android.os.BinderProxy@96bac6f
+    mOwnerUid=10111 showForAllUsers=false package=com.miui.miwallpaper appop=NONE
+    mAttrs={(0,0)(1080x2400) gr=TOP START CENTER layoutInDisplayCutoutMode=always disableCutout=false ty=WALLPAPER fmt=RGBX_8888 wanim=0x1030310
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS SCALED LAYOUT_INSET_DECOR
+      pfl=WANTS_OFFSET_NOTIFICATIONS USE_BLAST
+      bhv=DEFAULT}
+    Requested w=1080 h=2400 mLayoutSeq=30036
+    mIsImWindow=false mIsWallpaper=true mIsFloatingLayer=true
+    mBaseLayer=11000 mSubLayer=0    mToken=WallpaperWindowToken{1d4e7ed token=android.os.Binder@6a2b604}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=true
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mLastReportedConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+    mHasSurface=true isReadyForDisplay()=true canReceiveKeys()=false mWindowRemovalAllowed=false
+    Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{40d44dd com.miui.miwallpaper.wallpaperservice.ImageWallpaper}:
+      mSurface=Surface(name=com.miui.miwallpaper.wallpaperservice.ImageWallpaper)/@0xc333cc3
+      Surface: shown=true layer=0 alpha=1.0 rect=(0.0,0.0)  transform=(1.0, 0.0, 0.0, 1.0)
+      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false      mSystemDecorRect=[0,0][0,0]
+    mLastFreezeDuration=+46m26s51ms
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    mWallpaperX=0.0 mWallpaperY=0.5
+    mWallpaperZoomOut=0.0
+    isOnScreen=true
+    isVisible=true
+    shouldHideAfterAnimation=-1
+    keepClearAreas: restricted=[], unrestricted=[]
+    canReceiveKeys=false isVisibleRequestedOrAdding()=true mRemoveOnExit=false canReceiveTouchInput()=true
+    wouldBeVisibleIfPolicyIgnored()=true isVisibleByPolicy()=true isParentWindowHidden()=false isTransitionEmpty=false
+    isDimWindow: false
+    mDimAssist: false
+
+  mGlobalConfiguration={1.5 ?mcc?mnc [ru_RU] ldltr sw392dp w392dp h788dp 440dpi nrml long port uimode=11 night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 103 - 1080, 2270) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false} s.7740 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[{}]/d}
+  mHasPermanentDpad=false
+  mTopFocusedDisplayId=0
+  imeInputTarget in display# 0 Window{38802d1 u0 com.miui.home/com.miui.home.launcher.Launcher}
+  imeControlTarget in display# 0 Window{38802d1 u0 com.miui.home/com.miui.home.launcher.Launcher}
+  Minimum task size of display#0 200  mInTouchMode=true
+  mBlurEnabled=true
+  mLastDisplayFreezeDuration=+632ms due to Window{57a3aac u0 ScreenOnProximitySensorGuide}
+  mLastWakeLockHoldingWindow=null mLastWakeLockObscuringWindow=null
+  mHighResTaskSnapshotScale=0.6
+  mTaskSnapshotEnabled=true
+  SnapshotCache
+    Entry taskId=409
+      topApp=ActivityRecord{9298242 u0 com.android.vending/com.google.android.finsky.transparentmainactivity.TransparentMainActivityPrivate} t409}
+      snapshot=TaskSnapshot{ mId=1785769542310 mTopActivityComponent=com.android.vending/com.google.android.finsky.transparentmainactivity.TransparentMainActivity mSnapshot=android.hardware.HardwareBuffer@a529171 (648x1440) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2400) mContentInsets=[0,103][0,130] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mIsTranslucent=true mHasImeSurface=false mFreeformScale=1.0 mFreeFormTaskBounds=Rect(0, 0 - 0, 0)
+    Entry taskId=403
+      topApp=ActivityRecord{79e7ce6 u0 org.telegram.messenger/.DefaultIcon} t403}
+      snapshot=TaskSnapshot{ mId=1785769523138 mTopActivityComponent=org.telegram.messenger/org.telegram.ui.LaunchActivity mSnapshot=android.hardware.HardwareBuffer@bde8b56 (648x1440) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2400) mContentInsets=[0,103][0,130] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mIsTranslucent=false mHasImeSurface=false mFreeformScale=1.0 mFreeFormTaskBounds=Rect(0, 0 - 0, 0)
+    Entry taskId=2
+      topApp=ActivityRecord{fe12da2 u0 com.miui.home/.launcher.Launcher} t2}
+      snapshot=TaskSnapshot{ mId=1785769616518 mTopActivityComponent=com.miui.home/.launcher.Launcher mSnapshot=android.hardware.HardwareBuffer@6b9b7d7 (648x1440) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2400) mContentInsets=[0,103][0,130] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mIsTranslucent=true mHasImeSurface=false mFreeformScale=1.0 mFreeFormTaskBounds=Rect(0, 0 - 0, 0)
+    Entry taskId=1
+      topApp=ActivityRecord{fe12da2 u0 com.miui.home/.launcher.Launcher} t2}
+      snapshot=TaskSnapshot{ mId=1785769616487 mTopActivityComponent=com.miui.home/.launcher.Launcher mSnapshot=android.hardware.HardwareBuffer@a60f8c4 (648x1440) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2400) mContentInsets=[0,103][0,130] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mIsTranslucent=true mHasImeSurface=false mFreeformScale=1.0 mFreeFormTaskBounds=Rect(0, 0 - 0, 0)
+  mInputMethodWindow=Window{21c525 u0 InputMethod}
+  mTraversalScheduled=false
+  mHoldScreenWindow=null
+  mObscuringWindow=Window{8a6132d u0 com.miui.miwallpaper.wallpaperservice.MiuiKeyguardPictorialWallpaper}
+  mSystemBooted=true mDisplayEnabled=true
+  mTransactionSequence=43147
+  mDisplayFrozen=false windows=0 client=false apps=0  mRotation=0  mLastOrientation=5
+ waitingForConfig=false
+  Animation settings: disabled=false window=1.0 transition=1.0 animator=1.0
+  mResumeActivity:ActivityRecord{f1ed97a u0 com.monopoly.dream.idle.king/com.lilyxgame.c.MainActivity} t415}
+  PolicyControl.sImmersiveStatusFilter=null
+  PolicyControl.sImmersiveNavigationFilter=null
+  PolicyControl.sImmersivePreconfirmationsFilter=Filter[whitelist=(*),blacklist=()]

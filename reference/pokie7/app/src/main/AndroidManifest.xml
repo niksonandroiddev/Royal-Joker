@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.VIBRATE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.sec.android.provider.badge.permission.READ"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.sec.android.provider.badge.permission.WRITE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.htc.launcher.permission.READ_SETTINGS"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.htc.launcher.permission.UPDATE_SHORTCUT"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.sonymobile.home.permission.PROVIDER_INSERT_BADGE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.anddoes.launcher.permission.UPDATE_COUNT"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.majeur.launcher.permission.UPDATE_BADGE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.huawei.android.launcher.permission.CHANGE_BADGE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.huawei.android.launcher.permission.READ_SETTINGS"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.huawei.android.launcher.permission.WRITE_SETTINGS"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.READ_APP_BADGE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.oppo.launcher.permission.READ_SETTINGS"
+        tools:node="remove" />
+    <uses-permission
+        android:name="com.oppo.launcher.permission.WRITE_SETTINGS"
+        tools:node="remove" />
+    <uses-permission
+        android:name="me.everything.badger.permission.BADGE_COUNT_READ"
+        tools:node="remove" />
+    <uses-permission
+        android:name="me.everything.badger.permission.BADGE_COUNT_WRITE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:ignore="ForegroundServicesPolicy"
+        tools:node="remove" />
+    <uses-permission
+        android:name=".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        tools:node="remove" />
+
+    <permission
+        android:name=".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature"
+        tools:node="remove" />
+
+    <application
+        android:name="com.Knight.Gran.a.A0"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Pokie7Win"
+        android:usesCleartextTraffic="false">
+        <activity
+            android:name="com.Knight.Gran.a.A1"
+            android:configChanges="fontScale|keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Pokie7Win"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

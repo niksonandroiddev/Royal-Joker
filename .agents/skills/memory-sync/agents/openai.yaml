@@ -1,0 +1,3 @@
+interface:
+  display_name: "Memory Sync"
+  short_description: "Update internal project memory"
