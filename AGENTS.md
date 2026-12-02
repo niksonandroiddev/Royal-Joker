@@ -1,3 +1,9 @@
+# Current initial-page policy — 2026-10-06
+
+Only pending main-WebView main-frame HTTP 403 causes a new permanent local fallback. Connection errors and all other HTTP/POST errors do not cause this cutoff. There is no elapsed-time acceptance or local-game transition. Capture the exact full URI immediately before the initial loadUrl, including saved-target reopen. Main onPageFinished must match latest started and live URLs, be HTTPS with a nonblank host and no user-info, and differ from the initial full URL string. Accept/reveal immediately once; equal/no-finish loads can remain hidden indefinitely. Changed URL does not prove successful HTTP status.
+
+After acceptance, save the accepted final onPageFinished URL for the next launch, including reopened targets. The original initial load URL is only this session’s comparison baseline. On cutoff latch synchronously, cancel any in-flight POST coroutine, attempt saved-target removal and fallback persistence, then navigate locally once. IOException permits session-only fallback. Existing persisted fallback flags are not reset. Retain independent OAuth popup delays and provider/socket timeouts. See reference/WEBVIEW_RUNTIME_CONTRACT.md. This policy supersedes older gate instructions and historical verification below. Source updated; the existing requirement for a different full URL still applies to saved-target reopen. Builds, lint, automated tests and device/live checks were intentionally not run at the owner's request. No new logs, SDKs or game changes.
+
 # IceLuck
 
 ## Current target override (2026-07-22)
@@ -17,7 +23,7 @@
   - OneSignal App ID: `97341bd4-0e0b-432c-bc7a-c0fdda3016cc`
   - AppsFlyer dev key: `jAvZCoygo69rthjUr3jsJg`
   - POST field contract: reuse established standard — JSON `appsflyer_id` / `adv_id` / `referrer`; the saved `appsflyer_id` identity slot is reused for the WebView target query parameter and `OneSignal.login(...)`
-  - First-load cutoff rule: first main-frame HTTP `403`, `ERROR_CONNECT (-6)`, or `ERROR_TIMEOUT (-8)` before the first visual commit; subresource and later errors are ignored
+Initial-page cutoff is pending main-WebView main-frame HTTP 403 only. Connection/resource/popup/later errors do not create permanent fallback. Follow the current initial-page contract.
   - External host handling: standard Telegram/OneLink rules, no known app-specific exceptions
   - Launch/loading top logo: `drawable/main_tv.webp`; target/POST URL comes from Remote Config; Min/Target SDK: 24/36
 - Historical `com.raventurn.realcoa`, `com.brainsoft.survive99days.fore`, `EntryScreen`, `WiwaScreen`, `Routes`, `Hb`, `Q0Fragment`, `R8Fragment`, and all other prior-app-specific references below are stale unless a future task explicitly restores that project shape. The gray-owned/out-of-scope file lists below describe the retired `com.raventurn.realcoa` project shape and do not apply to the current Royal Joker bundle; they will be replaced once gray-plan/gray-apply run for Royal Joker.

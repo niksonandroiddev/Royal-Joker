@@ -45,30 +45,35 @@ import com.lilyxgame.c.presentation.AppViewModel
 import com.lilyxgame.c.ui.components.FramedProgressBar
 import com.lilyxgame.c.ui.components.ImageTextButton
 import com.lilyxgame.c.ui.components.PanelBox
+import com.lilyxgame.c.ui.theme.CardVelvet
+import com.lilyxgame.c.ui.theme.RoyalCrimson
+import com.lilyxgame.c.ui.theme.ScrimVelvet
+import com.lilyxgame.c.ui.theme.CardVelvetActive
 import com.lilyxgame.c.ui.theme.Gold
 import com.lilyxgame.c.ui.theme.GoldBright
-import com.lilyxgame.c.ui.theme.NeonMagenta
-import com.lilyxgame.c.ui.theme.NeonViolet
+import com.lilyxgame.c.ui.theme.Ember
+import com.lilyxgame.c.ui.theme.CrimsonBright
 import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.TextLavender
-import com.lilyxgame.c.ui.theme.VaultNight
+import com.lilyxgame.c.ui.theme.TextRose
+import com.lilyxgame.c.ui.theme.VelvetNight
+import com.lilyxgame.c.ui.theme.TextGlow
 import com.lilyxgame.c.ui.theme.withGlow
 import org.koin.androidx.compose.koinViewModel
 
 private val cardShape = RoundedCornerShape(16.dp)
-private val cardColor = Color(0xB2200E3C)
+private val cardColor = CardVelvet
 
-/** Cosmetic profile frames unlocked by Masquerade Rank rewards. */
+
 private val frameStyles = mapOf(
-    "classic" to ("Classic" to Color(0xFF8A6BB0)),
-    "velvet" to ("Velvet" to Color(0xFFB03A6E)),
+    "classic" to ("Classic" to Color(0xFFB07A52)),
+    "velvet" to ("Velvet" to Color(0xFFC24A70)),
     "gilded" to ("Gilded" to Gold),
     "crown" to ("Crown" to GoldBright),
-    "joker" to ("Joker" to NeonMagenta),
-    "legend" to ("Legend" to NeonViolet)
+    "joker" to ("Joker" to Ember),
+    "legend" to ("Legend" to CrimsonBright)
 )
 
-// ----------------------------------------------------------------- profile
+
 
 @Composable
 fun ProfileScreen(onBack: () -> Unit) {
@@ -76,7 +81,7 @@ fun ProfileScreen(onBack: () -> Unit) {
     val save by viewModel.save.collectAsState()
     val rank = MasqueradeRanks.rankFor(save.xp)
     val next = MasqueradeRanks.nextRank(save.xp)
-    val frameColor = frameStyles[save.selectedFrame]?.second ?: Color(0xFF8A6BB0)
+    val frameColor = frameStyles[save.selectedFrame]?.second ?: Color(0xFFB07A52)
 
     MetaScreen("MASQUERADE RANK", onBack) {
         Column(
@@ -99,14 +104,14 @@ fun ProfileScreen(onBack: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             Text(
                 rank.title,
-                style = MaterialTheme.typography.displayMedium.withGlow(NeonViolet, 14f),
+                style = MaterialTheme.typography.displayMedium.withGlow(TextGlow, 14f),
                 color = GoldBright,
                 textAlign = TextAlign.Center
             )
             Text(
                 "Rank ${rank.index + 1} of ${MasqueradeRanks.all.size}",
                 style = MaterialTheme.typography.labelMedium,
-                color = TextLavender
+                color = TextRose
             )
             Spacer(Modifier.height(6.dp))
             FramedProgressBar(
@@ -135,7 +140,7 @@ fun ProfileScreen(onBack: () -> Unit) {
             Text(
                 "Earned through Masquerade Ranks",
                 style = MaterialTheme.typography.labelSmall,
-                color = TextLavender
+                color = TextRose
             )
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -167,7 +172,7 @@ fun ProfileScreen(onBack: () -> Unit) {
                         Text(
                             name,
                             style = MaterialTheme.typography.labelSmall,
-                            color = if (unlocked) TextCream else TextLavender
+                            color = if (unlocked) TextCream else TextRose
                         )
                     }
                 }
@@ -183,13 +188,13 @@ fun ProfileScreen(onBack: () -> Unit) {
                         .fillMaxWidth(0.94f)
                         .padding(vertical = 3.dp)
                         .clip(cardShape)
-                        .background(if (r.index == rank.index) Color(0xB23A215E) else cardColor)
+                        .background(if (r.index == rank.index) CardVelvetActive else cardColor)
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         if (reached) "✓" else "•",
-                        color = if (reached) Gold else TextLavender,
+                        color = if (reached) Gold else TextRose,
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.width(24.dp)
                     )
@@ -201,13 +206,13 @@ fun ProfileScreen(onBack: () -> Unit) {
                         )
                         val rewardText = r.reward.describe().joinToString(" · ")
                         if (rewardText.isNotEmpty()) {
-                            Text(rewardText, style = MaterialTheme.typography.labelSmall, color = TextLavender)
+                            Text(rewardText, style = MaterialTheme.typography.labelSmall, color = TextRose)
                         }
                     }
                     Text(
                         "${r.xpRequired} XP",
                         style = MaterialTheme.typography.labelMedium,
-                        color = TextLavender
+                        color = TextRose
                     )
                 }
             }
@@ -229,13 +234,13 @@ private fun StatStrip(stats: List<Pair<String, String>>) {
         for ((label, value) in stats) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(value, style = MaterialTheme.typography.titleLarge, color = GoldBright)
-                Text(label, style = MaterialTheme.typography.labelSmall, color = TextLavender)
+                Text(label, style = MaterialTheme.typography.labelSmall, color = TextRose)
             }
         }
     }
 }
 
-// ----------------------------------------------------------------- records
+
 
 @Composable
 fun RecordsScreen(onBack: () -> Unit) {
@@ -295,7 +300,7 @@ fun RecordsScreen(onBack: () -> Unit) {
     }
 }
 
-// ---------------------------------------------------------------- settings
+
 
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
@@ -321,7 +326,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             "Classic Jewels: Masquerade Heist v1.0\n" +
                 "A fully offline, fictional puzzle game.\nNo purchases · no ads · no gambling.",
             style = MaterialTheme.typography.bodyMedium,
-            color = TextLavender,
+            color = TextRose,
             textAlign = TextAlign.Center
         )
     }
@@ -331,7 +336,7 @@ fun SettingsScreen(onBack: () -> Unit) {
         Box(
             Modifier
                 .fillMaxSize()
-                .background(Color(0xC8100422))
+                .background(ScrimVelvet)
                 .clickable(interaction, null) {},
             contentAlignment = Alignment.Center
         ) {
@@ -392,9 +397,9 @@ private fun SettingRow(icon: String, label: String, checked: Boolean, onChange: 
             onCheckedChange = onChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = GoldBright,
-                checkedTrackColor = Color(0xFF57307E),
-                uncheckedThumbColor = TextLavender,
-                uncheckedTrackColor = VaultNight
+                checkedTrackColor = RoyalCrimson,
+                uncheckedThumbColor = TextRose,
+                uncheckedTrackColor = VelvetNight
             )
         )
     }

@@ -2,10 +2,10 @@ package com.lilyxgame.c.domain
 
 import java.util.TimeZone
 
-/**
- * Local-calendar day counter without java.time (minSdk 24, no desugaring).
- * Daily challenges and gifts reset at local midnight.
- */
+
+
+
+
 open class GameClock {
     open fun nowMillis(): Long = System.currentTimeMillis()
 

@@ -4,21 +4,20 @@ import com.lilyxgame.c.audio.HapticsManager
 import com.lilyxgame.c.audio.MusicManager
 import com.lilyxgame.c.audio.SoundManager
 import com.lilyxgame.c.data.SaveRepository
-import com.lilyxgame.c.data.id.AdvIdProvider
-import com.lilyxgame.c.data.id.Identity
-import com.lilyxgame.c.data.id.ReferrerProvider
+import com.lilyxgame.c.data.m1.A7
+import com.lilyxgame.c.data.m1.J2
+import com.lilyxgame.c.data.m1.R6
 import com.lilyxgame.c.data.jewelsDataStore
-import com.lilyxgame.c.data.net.NetProbe
-import com.lilyxgame.c.data.net.PostClient
-import com.lilyxgame.c.data.net.RcGate
-import com.lilyxgame.c.data.store.Hb
+import com.lilyxgame.c.data.v8.K3
+import com.lilyxgame.c.data.v8.Q5
+import com.lilyxgame.c.data.u6.D4
 import com.lilyxgame.c.domain.GameClock
-import com.lilyxgame.c.domain.gate.LaunchDecider
+import com.lilyxgame.c.domain.p4.M8
 import com.lilyxgame.c.presentation.AppViewModel
-import com.lilyxgame.c.presentation.entry.EntryViewModel
+import com.lilyxgame.c.presentation.t6.U3
 import com.lilyxgame.c.presentation.game.GameViewModel
-import com.lilyxgame.c.presentation.web.LinkRouter
-import com.lilyxgame.c.presentation.web.WebViewModel
+import com.lilyxgame.c.presentation.k7.N4
+import com.lilyxgame.c.presentation.k7.W2
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -37,17 +36,16 @@ val appModule = module {
     viewModel { AppViewModel(get(), get(), get(), get()) }
     viewModel { params -> GameViewModel(levelId = params.get(), get(), get(), get(), get()) }
 
-    // --- launch-routing subsystem ---
-    single { Hb(androidContext()) }
-    single { NetProbe() }
-    single { RcGate() }
-    single { AdvIdProvider(androidContext()) }
-    single { ReferrerProvider(androidContext()) }
-    single { Identity(androidContext(), get()) }
-    single { PostClient() }
-    single { LinkRouter() }
-    single { LaunchDecider(get(), get(), get(), get(), get(), get(), get()) }
 
-    viewModel { EntryViewModel(get()) }
-    viewModel { WebViewModel(androidContext(), get()) }
+    single { D4(androidContext()) }
+    single { K3(androidContext()) }
+    single { A7(androidContext()) }
+    single { R6(androidContext()) }
+    single { J2(androidContext(), get()) }
+    single { Q5() }
+    single { N4() }
+    single { M8(get(), get(), get(), get(), get(), get()) }
+
+    viewModel { U3(get()) }
+    viewModel { W2(androidContext(), get()) }
 }

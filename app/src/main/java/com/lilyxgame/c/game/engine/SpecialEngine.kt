@@ -6,26 +6,26 @@ import com.lilyxgame.c.game.model.Piece
 import com.lilyxgame.c.game.model.Position
 import com.lilyxgame.c.game.model.SpecialType
 
-/**
- * Resolves special-piece detonations, adjacent-special combos and chain reactions.
- * Fully deterministic: ties are broken by enum/board order so tests are stable.
- */
+
+
+
+
 object SpecialEngine {
 
     data class Detonation(
-        /** Every cell struck by a blast, including the specials themselves. */
+
         val hits: Set<Position>,
-        /** Specials consumed in this detonation (initial, partner and chain-triggered). */
+
         val consumed: Map<Position, SpecialType>,
-        /** Human-readable combo name when two specials fused, else null. */
+
         val comboName: String?,
-        /** Detonation origin points, for shockwave/shake visuals. */
+
         val epicenters: Set<Position>
     ) {
         val isCombo: Boolean get() = comboName != null
     }
 
-    /** Priority when choosing a fusion partner among neighbors. */
+
     private val partnerPriority = listOf(
         SpecialType.RAINBOW_PRISM,
         SpecialType.CROWN_CLEAR,
@@ -36,11 +36,11 @@ object SpecialEngine {
     fun specialAt(board: Board, pos: Position): SpecialType? =
         (board[pos].piece?.piece as? Piece.Special)?.type
 
-    /**
-     * Detonate the special at [pos]. If another special sits in one of its eight
-     * neighboring cells, the two fuse into a combo with a bigger effect.
-     * Any further special caught in a blast detonates too (chain reaction).
-     */
+
+
+
+
+
     fun detonate(board: Board, pos: Position): Detonation? {
         val initial = specialAt(board, pos) ?: return null
         val consumed = linkedMapOf<Position, SpecialType>()
@@ -68,10 +68,10 @@ object SpecialEngine {
             queue += pos
         }
 
-        // Chain reaction: any special caught by a blast detonates with its single effect.
+
         var guard = 0
         while (true) {
-            // Enqueue newly struck specials.
+
             for (h in hits.toList()) {
                 if (h !in consumed && specialAt(board, h) != null && !board[h].isLocked && h !in queue) {
                     queue += h
@@ -90,7 +90,7 @@ object SpecialEngine {
         return Detonation(hits, consumed, comboName, epicenters)
     }
 
-    /** The cells struck by one special detonating alone. */
+
     fun singleEffect(board: Board, type: SpecialType, pos: Position): Set<Position> = when (type) {
         SpecialType.CARD_BOMB -> square(board, pos, 1)
         SpecialType.CROWN_CLEAR -> rowAndColumn(board, pos, 0)
@@ -127,7 +127,7 @@ object SpecialEngine {
             has(SpecialType.RAINBOW_PRISM) && has(SpecialType.CARD_BOMB) ->
                 "PRISM DETONATION" to (allOfColors(board, topColors(board, 1)) + square(board, aPos, 2))
 
-            // Joker fusions: the joker doubles its partner's power.
+
             has(SpecialType.JOKER_WILD) && has(SpecialType.CARD_BOMB) ->
                 "JOKER'S BOMB" to square(board, aPos, 2)
 
@@ -141,7 +141,7 @@ object SpecialEngine {
         }
     }
 
-    /** A (2r+1)x(2r+1) square clamped to the board. */
+
     fun square(board: Board, center: Position, radius: Int): Set<Position> = buildSet {
         for (dr in -radius..radius) for (dc in -radius..radius) {
             val p = Position(center.col + dc, center.row + dr)
@@ -149,7 +149,7 @@ object SpecialEngine {
         }
     }
 
-    /** Full row(s) and column(s) around [pos], [extra] extra lines on each side. */
+
     fun rowAndColumn(board: Board, pos: Position, extra: Int): Set<Position> = buildSet {
         for (d in -extra..extra) {
             val row = pos.row + d
@@ -159,7 +159,7 @@ object SpecialEngine {
         }
     }
 
-    /** A tapped joker mimics the most common color among its neighbors and clears that color. */
+
     private fun jokerMimic(board: Board, pos: Position): Set<Position> {
         val counts = mutableMapOf<JewelColor, Int>()
         for (n in board.neighbors8(pos)) {
@@ -172,7 +172,7 @@ object SpecialEngine {
         return allOfColors(board, listOf(color))
     }
 
-    /** The [n] most numerous jewel colors on the board (deterministic tie-break). */
+
     fun topColors(board: Board, n: Int): List<JewelColor> {
         val counts = mutableMapOf<JewelColor, Int>()
         board.forEach { _, cell ->

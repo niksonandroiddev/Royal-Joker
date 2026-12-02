@@ -3,10 +3,10 @@ package com.lilyxgame.c.domain
 import com.lilyxgame.c.game.engine.MoveEvents
 import com.lilyxgame.c.game.model.SpecialType
 
-/**
- * Cumulative lifetime statistics. Feeds the Records screen, achievements
- * and long-term milestones.
- */
+
+
+
+
 data class LifetimeStats(
     val gamesPlayed: Int = 0,
     val victories: Int = 0,

@@ -50,14 +50,14 @@ import com.lilyxgame.c.ui.assets.accent
 import com.lilyxgame.c.ui.components.drawSprite
 import com.lilyxgame.c.ui.theme.Gold
 import com.lilyxgame.c.ui.theme.GoldBright
-import com.lilyxgame.c.ui.theme.NeonMagenta
+import com.lilyxgame.c.ui.theme.Ember
 import kotlin.math.hypot
 
-/**
- * The 7x8 vault board: layered cells, animated pieces, selection trail,
- * obstacles, hint pulses and gesture input. All coordinates flow from one
- * measured cell size so the board scales to any portrait screen.
- */
+
+
+
+
+
 @Composable
 fun BoardView(
     state: GameUiState,
@@ -113,14 +113,16 @@ fun BoardView(
             return pos
         }
 
-        // ------------------------------------------------ 1. cells + tiles
+
         Canvas(Modifier.fillMaxSize()) {
             for (row in 0 until board.rows) for (col in 0 until board.cols) {
                 val cell = board[col, row]
                 val topLeft = Offset(col * cellPx + cellPx * 0.03f, row * cellPx + cellPx * 0.03f)
                 val cellSize = Size(cellPx * 0.94f, cellPx * 0.94f)
                 drawRoundRect(
-                    color = if ((row + col) % 2 == 0) Color(0x14FFFFFF) else Color(0x0AFFFFFF),
+
+
+                    color = if ((row + col) % 2 == 0) Color(0x22FFFFFF) else Color(0x14FFFFFF),
                     topLeft = topLeft,
                     size = cellSize,
                     cornerRadius = CornerRadius(cellPx * 0.16f)
@@ -138,7 +140,7 @@ fun BoardView(
             }
         }
 
-        // ------------------------------------------------ 2. hint pulses
+
         val hint = state.hint
         if (hint != null && state.selection.isEmpty()) {
             Canvas(Modifier.fillMaxSize()) {
@@ -154,7 +156,7 @@ fun BoardView(
             }
         }
 
-        // ------------------------------------------------ 3. pieces
+
         Box(Modifier.fillMaxSize().clipToBounds()) {
             board.forEach { pos, cell ->
                 val piece = cell.piece ?: return@forEach
@@ -173,7 +175,7 @@ fun BoardView(
             }
         }
 
-        // ------------------------------------------------ 4. locks
+
         Canvas(Modifier.fillMaxSize()) {
             board.forEach { pos, cell ->
                 if (!cell.isLocked) return@forEach
@@ -205,7 +207,7 @@ fun BoardView(
             }
         }
 
-        // ------------------------------------------------ 5. selection trail
+
         val selection = state.selection
         if (selection.isNotEmpty()) {
             val accentColor = state.selectionColor?.accent ?: GoldBright
@@ -242,7 +244,7 @@ fun BoardView(
                         )
                     )
                 }
-                // Glow ring on every selected jewel.
+
                 for (pos in selection) {
                     drawCircle(
                         color = accentColor.copy(alpha = 0.45f),
@@ -253,7 +255,7 @@ fun BoardView(
                 }
                 if (state.loopClosed) {
                     drawCircle(
-                        color = NeonMagenta.copy(alpha = 0.5f + hintPulse * 0.3f),
+                        color = Ember.copy(alpha = 0.5f + hintPulse * 0.3f),
                         radius = cellPx * 0.62f,
                         center = cellCenter(selection.first()),
                         style = Stroke(width = cellPx * 0.09f)
@@ -262,7 +264,7 @@ fun BoardView(
             }
         }
 
-        // ------------------------------------------------ 6. armed booster tint
+
         if (state.armedBooster != null) {
             Canvas(Modifier.fillMaxSize()) {
                 drawRoundRect(
@@ -276,7 +278,7 @@ fun BoardView(
             }
         }
 
-        // ------------------------------------------------ 7. input
+
         Box(
             Modifier
                 .fillMaxSize()
@@ -301,10 +303,10 @@ fun BoardView(
     }
 }
 
-/**
- * One animated piece. Jewels fall in from above; specials pop in place.
- * Selection scales the piece up and lifts it visually above the board.
- */
+
+
+
+
 @Composable
 private fun PieceView(
     pieceId: Long,

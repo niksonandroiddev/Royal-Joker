@@ -1,8 +1,8 @@
 package com.lilyxgame.c.game.model
 
-/**
- * Immutable 7x8 board. Row 0 is the top row; gravity pulls toward row (rows - 1).
- */
+
+
+
 data class Board(
     val cols: Int = COLS,
     val rows: Int = ROWS,
@@ -58,7 +58,7 @@ data class Board(
         }
     }
 
-    /** A jewel the player may include in a chain: colored or wild, and not locked. */
+
     fun isSelectable(pos: Position): Boolean {
         val cell = this[pos]
         if (cell.isLocked) return false

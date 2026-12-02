@@ -47,17 +47,21 @@ import com.lilyxgame.c.ui.assets.accent
 import com.lilyxgame.c.ui.assets.drawableId
 import com.lilyxgame.c.ui.components.FramedProgressBar
 import com.lilyxgame.c.ui.components.ImageTextButton
+import com.lilyxgame.c.ui.theme.CardVelvet
+import com.lilyxgame.c.ui.theme.RoyalCrimson
+import com.lilyxgame.c.ui.theme.ScrimVelvet
+import com.lilyxgame.c.ui.theme.CardVelvetActive
 import com.lilyxgame.c.ui.theme.Gold
 import com.lilyxgame.c.ui.theme.GoldBright
-import com.lilyxgame.c.ui.theme.NeonMagenta
+import com.lilyxgame.c.ui.theme.Ember
 import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.TextLavender
+import com.lilyxgame.c.ui.theme.TextRose
 import org.koin.androidx.compose.koinViewModel
 
 private val cardShape = RoundedCornerShape(16.dp)
-private val cardColor = Color(0xB2200E3C)
+private val cardColor = CardVelvet
 
-// ------------------------------------------------------------- collection
+
 
 @Composable
 fun CollectionScreen(onBack: () -> Unit) {
@@ -69,7 +73,7 @@ fun CollectionScreen(onBack: () -> Unit) {
             "${save.collection.discoveredCount}/${JewelColor.entries.size} discovered · " +
                 "${save.collection.totalCollected} collection points",
             style = MaterialTheme.typography.labelMedium,
-            color = TextLavender,
+            color = TextRose,
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(8.dp))
@@ -110,15 +114,15 @@ private fun JewelCard(color: JewelColor, stats: com.lilyxgame.c.domain.JewelStat
             Text(
                 if (discovered) color.displayName else "???",
                 style = MaterialTheme.typography.titleMedium,
-                color = if (discovered) GoldBright else TextLavender
+                color = if (discovered) GoldBright else TextRose
             )
             Text(
                 "${color.rarity.displayName} · ${JewelMastery.titleFor(stats.masteryLevel)}",
                 style = MaterialTheme.typography.labelMedium,
                 color = when (color.rarity) {
-                    com.lilyxgame.c.game.model.JewelRarity.COMMON -> TextLavender
+                    com.lilyxgame.c.game.model.JewelRarity.COMMON -> TextRose
                     com.lilyxgame.c.game.model.JewelRarity.RARE -> Color(0xFF7BD9FF)
-                    com.lilyxgame.c.game.model.JewelRarity.EPIC -> NeonMagenta
+                    com.lilyxgame.c.game.model.JewelRarity.EPIC -> Ember
                     com.lilyxgame.c.game.model.JewelRarity.LEGENDARY -> Gold
                 }
             )
@@ -126,25 +130,25 @@ private fun JewelCard(color: JewelColor, stats: com.lilyxgame.c.domain.JewelStat
                 Spacer(Modifier.height(4.dp))
                 FramedProgressBar(
                     fraction = JewelMastery.progressToNext(stats.collected),
-                    modifier = Modifier.fillMaxWidth(0.9f)
+                    modifier = Modifier.fillMaxWidth(0.68f)
                 )
                 Text(
                     "Collected ${stats.collected}" +
                         (JewelMastery.nextThreshold(stats.collected)?.let { " / next mastery at $it" } ?: " · fully mastered!"),
                     style = MaterialTheme.typography.labelSmall,
-                    color = TextLavender
+                    color = TextRose
                 )
             } else {
                 Text(
                     "Find this jewel on later heists to discover it.",
                     style = MaterialTheme.typography.labelSmall,
-                    color = TextLavender
+                    color = TextRose
                 )
             }
         }
         if (discovered) {
             Column(horizontalAlignment = Alignment.End) {
-                Text("BEST CHAIN", style = MaterialTheme.typography.labelSmall, color = TextLavender)
+                Text("BEST CHAIN", style = MaterialTheme.typography.labelSmall, color = TextRose)
                 Text(
                     stats.bestChain.toString(),
                     style = MaterialTheme.typography.titleLarge,
@@ -155,7 +159,7 @@ private fun JewelCard(color: JewelColor, stats: com.lilyxgame.c.domain.JewelStat
     }
 }
 
-// ------------------------------------------------------------ achievements
+
 
 @Composable
 fun AchievementsScreen(onBack: () -> Unit) {
@@ -167,7 +171,7 @@ fun AchievementsScreen(onBack: () -> Unit) {
         Text(
             "$unlockedCount/${AchievementId.entries.size} unlocked",
             style = MaterialTheme.typography.labelMedium,
-            color = TextLavender
+            color = TextRose
         )
         Spacer(Modifier.height(8.dp))
         LazyColumn(
@@ -181,7 +185,7 @@ fun AchievementsScreen(onBack: () -> Unit) {
                     Modifier
                         .fillMaxWidth()
                         .clip(cardShape)
-                        .background(if (unlocked) Color(0xB23A215E) else cardColor)
+                        .background(if (unlocked) CardVelvetActive else cardColor)
                         .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -199,17 +203,17 @@ fun AchievementsScreen(onBack: () -> Unit) {
                         Text(
                             achievement.description,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = TextLavender
+                            color = TextRose
                         )
                         Spacer(Modifier.height(4.dp))
                         FramedProgressBar(
                             fraction = progress.toFloat() / achievement.target,
-                            modifier = Modifier.fillMaxWidth(0.85f)
+                            modifier = Modifier.fillMaxWidth(0.62f)
                         )
                         Text(
                             if (unlocked) "Complete!" else "$progress / ${achievement.target}",
                             style = MaterialTheme.typography.labelSmall,
-                            color = if (unlocked) Gold else TextLavender
+                            color = if (unlocked) Gold else TextRose
                         )
                     }
                 }
@@ -219,7 +223,7 @@ fun AchievementsScreen(onBack: () -> Unit) {
     }
 }
 
-// -------------------------------------------------------------- challenges
+
 
 @Composable
 fun ChallengesScreen(onBack: () -> Unit) {
@@ -243,7 +247,7 @@ fun ChallengesScreen(onBack: () -> Unit) {
                 Text(
                     "Three fresh capers every day. Complete and claim!",
                     style = MaterialTheme.typography.labelMedium,
-                    color = TextLavender,
+                    color = TextRose,
                     textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(8.dp))
@@ -257,7 +261,7 @@ fun ChallengesScreen(onBack: () -> Unit) {
                             Modifier
                                 .fillMaxWidth()
                                 .clip(cardShape)
-                                .background(if (challenge.claimed) Color(0x80233318) else cardColor)
+                                .background(if (challenge.claimed) Color(0x99163D1F) else cardColor)
                                 .padding(12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -270,13 +274,13 @@ fun ChallengesScreen(onBack: () -> Unit) {
                                 Spacer(Modifier.height(4.dp))
                                 FramedProgressBar(
                                     fraction = challenge.fraction,
-                                    modifier = Modifier.fillMaxWidth(0.85f)
+                                    modifier = Modifier.fillMaxWidth(0.62f)
                                 )
                                 Text(
                                     "${challenge.progress}/${challenge.target} · " +
                                         challenge.reward.describe().joinToString(" · "),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = TextLavender
+                                    color = TextRose
                                 )
                             }
                             when {
@@ -288,7 +292,7 @@ fun ChallengesScreen(onBack: () -> Unit) {
                                     primary = true,
                                     fontScale = 0.8f
                                 )
-                                else -> Text("…", style = MaterialTheme.typography.titleLarge, color = TextLavender)
+                                else -> Text("…", style = MaterialTheme.typography.titleLarge, color = TextRose)
                             }
                         }
                     }
@@ -311,7 +315,7 @@ fun ChallengesScreen(onBack: () -> Unit) {
                             Modifier
                                 .fillMaxWidth()
                                 .clip(cardShape)
-                                .background(if (claimed) Color(0x80233318) else cardColor)
+                                .background(if (claimed) Color(0x99163D1F) else cardColor)
                                 .padding(12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -320,18 +324,18 @@ fun ChallengesScreen(onBack: () -> Unit) {
                                 Text(
                                     milestone.description,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = TextLavender
+                                    color = TextRose
                                 )
                                 Spacer(Modifier.height(4.dp))
                                 FramedProgressBar(
                                     fraction = progress.toFloat() / milestone.target,
-                                    modifier = Modifier.fillMaxWidth(0.85f)
+                                    modifier = Modifier.fillMaxWidth(0.62f)
                                 )
                                 Text(
                                     "$progress/${milestone.target} · " +
                                         milestone.reward.describe().joinToString(" · "),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = TextLavender
+                                    color = TextRose
                                 )
                             }
                             when {
@@ -360,14 +364,14 @@ private fun TabChip(text: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         Modifier
             .clip(RoundedCornerShape(14.dp))
-            .background(if (selected) Color(0xFF57307E) else Color(0x66221040))
+            .background(if (selected) RoyalCrimson else Color(0x80300818))
             .clickable(interaction, null, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 8.dp)
     ) {
         Text(
             text,
             style = MaterialTheme.typography.labelLarge,
-            color = if (selected) GoldBright else TextLavender
+            color = if (selected) GoldBright else TextRose
         )
     }
 }

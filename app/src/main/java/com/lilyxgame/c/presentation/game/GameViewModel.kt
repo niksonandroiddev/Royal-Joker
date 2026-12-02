@@ -40,7 +40,7 @@ import kotlinx.coroutines.launch
 
 enum class GamePhase { INTRO, PLAYING, SHOWTIME, ENDING, VICTORY, DEFEAT, PAUSED }
 
-/** Everything the victory/defeat overlays need to celebrate. */
+
 data class LevelSummary(
     val victory: Boolean,
     val stars: Int,
@@ -78,7 +78,7 @@ data class GameUiState(
     val pendingSpecialAt: Position? = null
 )
 
-/** One-shot effects for sounds, haptics, particles and popups. */
+
 sealed class GameFx {
     data class Step(val step: BoardStep) : GameFx()
     data class SelectTick(val index: Int, val position: Position, val color: JewelColor?) : GameFx()
@@ -116,7 +116,7 @@ class GameViewModel(
     private val _fx = MutableSharedFlow<GameFx>(extraBufferCapacity = 128)
     val fx: SharedFlow<GameFx> = _fx.asSharedFlow()
 
-    // Whole-level accumulation for meta progression.
+
     private val totals = MoveEvents()
     private val bestChainByColor = mutableMapOf<JewelColor, Int>()
     private var boostersUsedThisLevel = 0
@@ -134,7 +134,7 @@ class GameViewModel(
         }
     }
 
-    // ------------------------------------------------------------ lifecycle
+
 
     fun beginPlaying() {
         if (_state.value.phase == GamePhase.INTRO) {
@@ -196,7 +196,7 @@ class GameViewModel(
         bestChainByColor.clear()
     }
 
-    // ------------------------------------------------------------ selection
+
 
     fun onDragStart(pos: Position) {
         val s = _state.value
@@ -278,7 +278,7 @@ class GameViewModel(
         playResolution(resolution, costsMove = true)
     }
 
-    // ----------------------------------------------------------------- taps
+
 
     fun onCellTap(pos: Position) {
         val s = _state.value
@@ -299,7 +299,7 @@ class GameViewModel(
         }
     }
 
-    // ------------------------------------------------------------- boosters
+
 
     fun onBoosterSlotTap(type: BoosterType) {
         val s = _state.value
@@ -378,7 +378,7 @@ class GameViewModel(
             else -> null
         }
         if (resolution == null) {
-            // Invalid target: keep the charge, stay armed so the player can retry.
+
             emitFx(GameFx.InvalidLink)
             return
         }
@@ -408,7 +408,7 @@ class GameViewModel(
         _state.update { it.copy(armedBooster = null, boosterNotice = null) }
     }
 
-    // --------------------------------------------------------- resolution
+
 
     private fun stepDelay(step: BoardStep): Long = when (step) {
         is BoardStep.Clear -> if (step.cascadeDepth > 0) 420L else 300L
@@ -448,7 +448,7 @@ class GameViewModel(
                 )
             }
 
-            // Joker Showtime when the meter fills.
+
             if (newMeter >= ScoreEngine.METER_MAX && _state.value.phase == GamePhase.PLAYING &&
                 !objectiveEngine.allComplete
             ) {
@@ -466,7 +466,7 @@ class GameViewModel(
         emitFx(GameFx.ShowtimeBegin)
         showtimes++
         objectiveEngine.onShowtime()
-        delay(1900L) // the theatrical overlay plays
+        delay(1900L)
         _state.update { it.copy(meter = 0) }
 
         val resolution = engine.resolveShowtime(_state.value.board)
@@ -580,7 +580,7 @@ class GameViewModel(
         }
     }
 
-    // ----------------------------------------------------------------- hint
+
 
     private fun scheduleHint() {
         hintJob?.cancel()
@@ -605,7 +605,7 @@ class GameViewModel(
     val hasNextLevel: Boolean get() = levelId < Levels.COUNT
 
     companion object {
-        /** How full the meter is, 0..1, for the HUD. */
+
         fun meterFraction(meter: Int): Float = meter.toFloat() / ScoreEngine.METER_MAX
     }
 }

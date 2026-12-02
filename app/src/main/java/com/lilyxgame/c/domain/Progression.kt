@@ -2,7 +2,7 @@ package com.lilyxgame.c.domain
 
 import com.lilyxgame.c.game.engine.MoveEvents
 
-/** The player's Masquerade Rank ladder. XP thresholds are cumulative. */
+
 object MasqueradeRanks {
 
     data class Rank(
@@ -78,7 +78,7 @@ object MasqueradeRanks {
 
     fun nextRank(xp: Int): Rank? = all.firstOrNull { xp < it.xpRequired }
 
-    /** 0..1 progress from the current rank toward the next. */
+
     fun progressToNext(xp: Int): Float {
         val current = rankFor(xp)
         val next = nextRank(xp) ?: return 1f
@@ -86,18 +86,18 @@ object MasqueradeRanks {
         return ((xp - current.xpRequired).toFloat() / span).coerceIn(0f, 1f)
     }
 
-    /** Ranks crossed when XP moves from [before] to [after]. */
+
     fun ranksGained(before: Int, after: Int): List<Rank> =
         all.filter { it.xpRequired in (before + 1)..after }
 }
 
-/** All XP awards in one testable place. */
+
 object XpRules {
     const val LEVEL_COMPLETE = 50
     const val PER_STAR = 25
     const val THREE_STAR_BONUS = 40
     const val FIRST_CLEAR_BONUS = 30
-    const val LONG_CHAIN = 5       // chains of 8+
+    const val LONG_CHAIN = 5
     const val SPECIAL_COMBO = 10
     const val SHOWTIME = 15
     const val CHEST = 15
@@ -119,7 +119,7 @@ object XpRules {
     }
 }
 
-/** Consecutive-victory streak: a temporary reward multiplier, never a punishment. */
+
 object WinStreak {
     fun multiplier(streak: Int): Float = 1f + 0.1f * streak.coerceAtMost(5)
 

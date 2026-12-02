@@ -3,11 +3,11 @@ package com.lilyxgame.c.game.engine
 import com.lilyxgame.c.game.model.JewelColor
 import com.lilyxgame.c.game.model.SpecialType
 
-/**
- * Everything noteworthy that happened while resolving one player action.
- * Consumed by objectives, scoring HUD, the Showtime meter, achievements,
- * daily challenges, collection and records.
- */
+
+
+
+
+
 data class MoveEvents(
     val jewelsCleared: MutableMap<JewelColor, Int> = mutableMapOf(),
     var chainLength: Int = 0,
@@ -42,7 +42,7 @@ data class MoveEvents(
         specialsActivated[type] = (specialsActivated[type] ?: 0) + 1
     }
 
-    /** Accumulate [other] into this (used for whole-level totals). */
+
     fun merge(other: MoveEvents) {
         for ((color, count) in other.jewelsCleared) addJewel(color, count)
         chainLength = maxOf(chainLength, other.chainLength)

@@ -11,9 +11,9 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.lilyxgame.c.presentation.entry.EntryScreen
+import com.lilyxgame.c.presentation.t6.T6
 import com.lilyxgame.c.presentation.game.GameScreen
-import com.lilyxgame.c.presentation.web.WebScreen
+import com.lilyxgame.c.presentation.k7.X7
 import com.lilyxgame.c.presentation.screens.AchievementsScreen
 import com.lilyxgame.c.presentation.screens.ChallengesScreen
 import com.lilyxgame.c.presentation.screens.CollectionScreen
@@ -27,8 +27,8 @@ import com.lilyxgame.c.presentation.screens.SettingsScreen
 import com.lilyxgame.c.presentation.screens.SplashScreen
 
 object Routes {
-    const val ENTRY = "entry"
-    const val WIWA = "wiwa"
+    const val A0 = "a0"
+    const val B0 = "b0"
     const val SPLASH = "splash"
     const val MENU = "menu"
     const val MAP = "map"
@@ -43,44 +43,44 @@ object Routes {
     const val GIFT = "gift"
 
     fun game(levelId: Int) = "game/$levelId"
-    fun wiwa(target: String) = "$WIWA/${Uri.encode(target)}"
+    fun z0(target: String) = "$B0/${Uri.encode(target)}"
 }
 
 @Composable
 fun AppNavHost(navController: NavHostController) {
     NavHost(
         navController = navController,
-        startDestination = Routes.ENTRY,
+        startDestination = Routes.A0,
         enterTransition = { fadeIn(tween(300)) + scaleIn(tween(300), initialScale = 1.04f) },
         exitTransition = { fadeOut(tween(250)) },
         popEnterTransition = { fadeIn(tween(300)) },
         popExitTransition = { fadeOut(tween(250)) }
     ) {
-        composable(Routes.ENTRY) {
-            EntryScreen(
+        composable(Routes.A0) {
+            T6(
                 onGame = {
                     navController.navigate(Routes.SPLASH) {
-                        popUpTo(Routes.ENTRY) { inclusive = true }
+                        popUpTo(Routes.A0) { inclusive = true }
                     }
                 },
                 onWeb = { target ->
-                    navController.navigate(Routes.wiwa(target)) {
-                        popUpTo(Routes.ENTRY) { inclusive = true }
+                    navController.navigate(Routes.z0(target)) {
+                        popUpTo(Routes.A0) { inclusive = true }
                     }
                 }
             )
         }
 
         composable(
-            route = "${Routes.WIWA}/{target}",
+            route = "${Routes.B0}/{target}",
             arguments = listOf(navArgument("target") { type = NavType.StringType })
         ) { entry ->
             val target = Uri.decode(entry.arguments?.getString("target").orEmpty())
-            WebScreen(
+            X7(
                 target = target,
                 onFallbackToGame = {
                     navController.navigate(Routes.SPLASH) {
-                        popUpTo(Routes.WIWA + "/{target}") { inclusive = true }
+                        popUpTo(Routes.B0 + "/{target}") { inclusive = true }
                     }
                 }
             )
@@ -143,7 +143,7 @@ fun AppNavHost(navController: NavHostController) {
     }
 }
 
-/** Navigate, ignoring duplicate rapid-fire requests to the same destination. */
+
 private fun NavHostController.navigateSingle(route: String) {
     if (currentDestination?.route == route) return
     navigate(route) { launchSingleTop = true }

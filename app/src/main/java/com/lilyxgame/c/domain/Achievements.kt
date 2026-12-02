@@ -1,9 +1,9 @@
 package com.lilyxgame.c.domain
 
-/**
- * Local achievements. Progress derives from [LifetimeStats], so only the
- * unlocked set needs persisting (for one-time celebrations).
- */
+
+
+
+
 enum class AchievementId(
     val title: String,
     val description: String,
@@ -65,7 +65,7 @@ object Achievements {
         AchievementId.JEWEL_HOARDER -> stats.totalJewels
     }.coerceAtMost(id.target)
 
-    /** Achievements newly earned given updated stats. */
+
     fun newlyUnlocked(stats: LifetimeStats, alreadyUnlocked: Set<AchievementId>): List<AchievementId> =
         AchievementId.entries.filter { it !in alreadyUnlocked && progressFor(it, stats) >= it.target }
 }

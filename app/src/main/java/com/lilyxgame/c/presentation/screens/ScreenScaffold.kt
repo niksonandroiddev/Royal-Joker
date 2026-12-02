@@ -37,15 +37,16 @@ import com.lilyxgame.c.ui.components.ParticleOverlay
 import com.lilyxgame.c.ui.components.ParticleState
 import com.lilyxgame.c.ui.components.RibbonTitle
 import com.lilyxgame.c.ui.theme.GoldBright
-import com.lilyxgame.c.ui.theme.NeonViolet
+import com.lilyxgame.c.ui.theme.ScrimVelvet
 import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.VaultNight
+import com.lilyxgame.c.ui.theme.VelvetNight
+import com.lilyxgame.c.ui.theme.TextGlow
 import com.lilyxgame.c.ui.theme.withGlow
 import com.lilyxgame.c.audio.Sfx
 import com.lilyxgame.c.audio.SoundManager
 import org.koin.compose.koinInject
 
-/** Standard chrome for meta screens: vault background, back button, ribbon title. */
+
 @Composable
 fun MetaScreen(
     title: String,
@@ -57,7 +58,7 @@ fun MetaScreen(
     Box(
         modifier
             .fillMaxSize()
-            .background(VaultNight)
+            .background(VelvetNight)
     ) {
         Image(
             painter = painterResource(backgroundRes),
@@ -77,18 +78,18 @@ fun MetaScreen(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                CircleGlyphButton("‹", onBack, Modifier.width(46.dp), fontScale = 1.4f)
+                CircleGlyphButton("‹", onBack, Modifier.width(42.dp), fontScale = 1.3f)
                 Spacer(Modifier.weight(1f))
-                RibbonTitle(title, Modifier.width(210.dp))
+                RibbonTitle(title, Modifier.width(230.dp))
                 Spacer(Modifier.weight(1f))
-                Spacer(Modifier.width(46.dp))
+                Spacer(Modifier.width(42.dp))
             }
             content()
         }
     }
 }
 
-/** Celebration dialog for any claimed [RewardCelebration], with confetti. */
+
 @Composable
 fun CelebrationDialog(celebration: RewardCelebration?, onDismiss: () -> Unit) {
     if (celebration == null) return
@@ -102,7 +103,7 @@ fun CelebrationDialog(celebration: RewardCelebration?, onDismiss: () -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xB8100422))
+            .background(ScrimVelvet)
             .clickable(interaction, null) {},
         contentAlignment = Alignment.Center
     ) {
@@ -113,7 +114,7 @@ fun CelebrationDialog(celebration: RewardCelebration?, onDismiss: () -> Unit) {
             ) {
                 Text(
                     celebration.title,
-                    style = MaterialTheme.typography.displayMedium.withGlow(NeonViolet, 14f),
+                    style = MaterialTheme.typography.displayMedium.withGlow(TextGlow, 14f),
                     color = GoldBright,
                     textAlign = TextAlign.Center
                 )
@@ -133,7 +134,7 @@ fun CelebrationDialog(celebration: RewardCelebration?, onDismiss: () -> Unit) {
                     )
                 }
                 Spacer(Modifier.height(14.dp))
-                ImageTextButton("COLLECT", onDismiss, Modifier.fillMaxWidth(0.66f))
+                ImageTextButton("COLLECT", onDismiss, Modifier.fillMaxWidth(0.6f))
             }
         }
         ParticleOverlay(particles)

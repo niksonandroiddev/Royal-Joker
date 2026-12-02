@@ -2,13 +2,13 @@ package com.lilyxgame.c.game.level
 
 import com.lilyxgame.c.game.model.JewelColor
 
-/**
- * A handcrafted level. The [layout] is 8 strings of 7 characters (row 0 = top):
- *
- *  '.' empty floor        'C' cracked tile (1 hp)   'D' deep cracked tile (2 hp)
- *  'N' chained jewel      'L' padlocked jewel       'E' sealed envelope
- *  'T' royal chest
- */
+
+
+
+
+
+
+
 data class LevelConfig(
     val id: Int,
     val name: String,
@@ -16,7 +16,7 @@ data class LevelConfig(
     val colors: List<JewelColor>,
     val objectives: List<Objective>,
     val layout: List<String>,
-    /** Score needed for 1, 2 and 3 stars. Star 1 also requires completing all objectives. */
+
     val starScores: Triple<Int, Int, Int>
 ) {
     init {
@@ -32,7 +32,7 @@ data class Chapter(
     val index: Int,
     val name: String,
     val tagline: String,
-    /** Total stars (across all levels) required to enter this chapter. */
+
     val starsRequired: Int
 )
 

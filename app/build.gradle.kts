@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.google.services)
 }
 
 android {
@@ -17,7 +16,6 @@ android {
         versionCode = 2
         versionName = "1.0.3"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -58,8 +56,8 @@ dependencies {
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
     implementation(libs.androidx.browser)
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.config)
     implementation(libs.onesignal)
     implementation(libs.appsflyer.af.android.sdk)
+    implementation(libs.j4)
+    implementation(libs.k5)
 }

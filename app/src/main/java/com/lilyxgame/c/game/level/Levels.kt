@@ -11,14 +11,14 @@ import com.lilyxgame.c.game.model.JewelColor.SAPPHIRE
 import com.lilyxgame.c.game.model.JewelColor.TOPAZ
 import com.lilyxgame.c.game.model.SpecialType
 
-/**
- * The 40 handcrafted heists of the masquerade vault.
- *
- * Chapter 1 (1-10): chains, color collection, cracked tiles.
- * Chapter 2 (11-20): golden chains, padlocks, then royal chests.
- * Chapter 3 (21-30): sealed envelopes and combined objectives.
- * Chapter 4 (31-40): special-piece mastery and Showtime finales.
- */
+
+
+
+
+
+
+
+
 object Levels {
 
     private val OPEN = listOf(
@@ -48,7 +48,7 @@ object Levels {
 
     val all: List<LevelConfig> = listOf(
 
-        // ------------------------------------------------ Chapter 1: The Velvet Foyer
+
         level(
             1, "First Steps of the Ball", 20, c4,
             listOf(Objective.CollectJewels(RUBY, 20)),
@@ -144,7 +144,7 @@ object Levels {
             )
         ),
 
-        // ------------------------------------------------ Chapter 2: Hall of Mirrors
+
         level(
             11, "Chained Reflections", 20, c5,
             listOf(Objective.BreakChains(5)),
@@ -300,7 +300,7 @@ object Levels {
             )
         ),
 
-        // ------------------------------------------------ Chapter 3: The Gilded Stair
+
         level(
             21, "Sealed Correspondence", 22, c6,
             listOf(Objective.OpenEnvelopes(4)),
@@ -435,7 +435,7 @@ object Levels {
             )
         ),
 
-        // ------------------------------------------------ Chapter 4: Joker's Inner Vault
+
         level(
             31, "Showtime Rehearsal", 24, c6,
             listOf(Objective.ActivateShowtime(1), Objective.ReachScore(5000)),
@@ -555,6 +555,6 @@ object Levels {
 
     const val COUNT = 40
 
-    /** Total stars obtainable in a chapter. */
+
     const val STARS_PER_CHAPTER = Chapters.LEVELS_PER_CHAPTER * 3
 }

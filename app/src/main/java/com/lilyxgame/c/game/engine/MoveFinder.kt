@@ -5,10 +5,10 @@ import com.lilyxgame.c.game.model.Piece
 import com.lilyxgame.c.game.model.Position
 import com.lilyxgame.c.game.model.SpecialType
 
-/**
- * Finds available player moves: a connectable 3-chain or a tappable special.
- * Used for deadlock detection, initial-board validation and hints.
- */
+
+
+
+
 object MoveFinder {
 
     fun hasAnyMove(board: Board): Boolean = findChain(board) != null || findTappableSpecial(board) != null
@@ -23,10 +23,10 @@ object MoveFinder {
         return found
     }
 
-    /**
-     * A valid 3-chain: a middle jewel with two distinct compatible neighbors whose
-     * non-wild members all share one color.
-     */
+
+
+
+
     fun findChain(board: Board): List<Position>? {
         for (row in 0 until board.rows) for (col in 0 until board.cols) {
             val mid = Position(col, row)

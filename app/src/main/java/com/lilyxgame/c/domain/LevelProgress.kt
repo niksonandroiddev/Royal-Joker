@@ -5,7 +5,7 @@ import com.lilyxgame.c.game.level.Levels
 
 data class LevelResult(val stars: Int = 0, val bestScore: Int = 0)
 
-/** Which levels are beaten, their stars and best scores. */
+
 data class ProgressState(val results: Map<Int, LevelResult> = emptyMap()) {
 
     val totalStars: Int get() = results.values.sumOf { it.stars }
@@ -21,7 +21,7 @@ data class ProgressState(val results: Map<Int, LevelResult> = emptyMap()) {
         return (first until first + Chapters.LEVELS_PER_CHAPTER).count { isCompleted(it) }
     }
 
-    /** A level is playable when its predecessor is beaten and its chapter is open. */
+
     fun isUnlocked(levelId: Int): Boolean {
         if (levelId < 1 || levelId > Levels.COUNT) return false
         val chapter = Chapters.forLevel(levelId)
@@ -38,7 +38,7 @@ data class ProgressState(val results: Map<Int, LevelResult> = emptyMap()) {
         return isCompleted(firstLevel - 1)
     }
 
-    /** The furthest playable level (the map scrolls here). */
+
     val currentLevel: Int
         get() = (1..Levels.COUNT).lastOrNull { isUnlocked(it) } ?: 1
 
@@ -55,12 +55,12 @@ data class ProgressState(val results: Map<Int, LevelResult> = emptyMap()) {
     val perfectLevels: Int get() = results.values.count { it.stars >= 3 }
 }
 
-/** Player settings. Everything on by default. */
+
 data class GameSettings(
     val musicEnabled: Boolean = true,
     val soundEnabled: Boolean = true,
     val hapticsEnabled: Boolean = true,
-    /** Booster explainer dialogs already shown. */
+
     val seenBoosterIntros: Set<BoosterType> = emptySet(),
     val seenHowToPlay: Boolean = false
 )

@@ -1,6 +1,6 @@
 package com.lilyxgame.c.domain
 
-/** The five earnable boosters. No purchases exist; these come from play. */
+
 enum class BoosterType(val displayName: String, val description: String) {
     GOLDEN_KEY(
         "Golden Key",
@@ -34,7 +34,7 @@ data class BoosterInventory(val counts: Map<BoosterType, Int> = emptyMap()) {
         if (this[type] <= 0) null else add(type, -1)
 
     companion object {
-        /** A new thief's starter kit. */
+
         val STARTER = BoosterInventory(
             mapOf(
                 BoosterType.GOLDEN_KEY to 1,
@@ -45,13 +45,13 @@ data class BoosterInventory(val counts: Map<BoosterType, Int> = emptyMap()) {
     }
 }
 
-/** A bundle of fictional rewards granted by gifts, ranks, milestones and chests. */
+
 data class RewardBundle(
     val xp: Int = 0,
     val boosters: Map<BoosterType, Int> = emptyMap(),
-    /** Cosmetic collection points feeding jewel mastery. */
+
     val collectionPoints: Int = 0,
-    /** Cosmetic profile frame unlocked, if any. */
+
     val frameId: String? = null
 ) {
     val isEmpty: Boolean

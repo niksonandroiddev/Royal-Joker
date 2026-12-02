@@ -10,11 +10,11 @@ import com.lilyxgame.c.game.model.Position
 import com.lilyxgame.c.game.model.SpecialType
 import kotlin.random.Random
 
-/**
- * Orchestrates one level's board: resolves player actions into an ordered list of
- * [BoardStep]s the UI can replay, plus [MoveEvents] for scoring, objectives,
- * meter, achievements and collection. Pure Kotlin, deterministic under a seed.
- */
+
+
+
+
+
 class GameEngine(
     val level: LevelConfig,
     seed: Long = Random.nextLong()
@@ -31,12 +31,12 @@ class GameEngine(
 
     fun createBoard(): Board = BoardFactory.create(level, generator, idGen, rng)
 
-    // ------------------------------------------------------------------ chains
 
-    /**
-     * Resolve a released chain. [path] holds distinct selected cells in order;
-     * [closedLoop] is true when the drag closed a ring.
-     */
+
+
+
+
+
     fun resolveChain(board: Board, path: List<Position>, closedLoop: Boolean): Resolution? {
         if (!ChainValidator.isValidChain(board, path)) return null
         val steps = mutableListOf<BoardStep>()
@@ -90,9 +90,9 @@ class GameEngine(
         return Resolution(steps, events, ensureMovesAvailable(finalBoard, steps, events))
     }
 
-    // ---------------------------------------------------------------- specials
 
-    /** Tap a bomb/crown/prism (or a joker: it mimics a neighbor color) to detonate it. */
+
+
     fun resolveSpecialTap(board: Board, pos: Position): Resolution? {
         val detonation = SpecialEngine.detonate(board, pos) ?: return null
         val steps = mutableListOf<BoardStep>()
@@ -127,7 +127,7 @@ class GameEngine(
                     events.addSpecialActivated(detonation.consumed.getValue(hit))
                 }
 
-                cell.isLocked -> {} // lock takes the blast; the piece survives
+                cell.isLocked -> {}
 
                 piece is Piece.Jewel -> {
                     cleared += hit
@@ -138,14 +138,14 @@ class GameEngine(
                 }
 
                 piece is Piece.Special -> {
-                    // A wild swept up by a blast simply pops.
+
                     cleared += hit
                     val value = (ScoreEngine.BLAST_JEWEL * multiplier).toInt()
                     scoreAt[hit] = value
                     gained += value
                 }
 
-                else -> {} // chests and envelopes are handled by the obstacle engine
+                else -> {}
             }
         }
 
@@ -177,12 +177,12 @@ class GameEngine(
         return next to cleared
     }
 
-    // ------------------------------------------------------------ the pipeline
 
-    /**
-     * Everything that follows a clear: obstacle damage, gravity + refill,
-     * chest delivery and cascading auto-clears.
-     */
+
+
+
+
+
     private fun afterClear(
         start: Board,
         cleared: Set<Position>,
@@ -193,7 +193,7 @@ class GameEngine(
     ): Board {
         var board = start
 
-        // 1. Obstacles react.
+
         val damage = ObstacleEngine.applyDamage(board, cleared, blasted)
         if (damage.any) {
             board = damage.board
@@ -222,10 +222,10 @@ class GameEngine(
             }
         }
 
-        // 2. Gravity, refill and chest delivery.
+
         board = runGravity(board, steps, events)
 
-        // 3. Cascades: big same-color clusters formed by the refill auto-clear.
+
         if (cascadeDepth < 8) {
             val clusters = CascadeResolver.findCascadeClusters(board)
             if (clusters.isNotEmpty()) {
@@ -292,7 +292,7 @@ class GameEngine(
         return shuffled
     }
 
-    /** Permute the free colored jewels until a move exists (obstacles stay put). */
+
     fun shuffleFreeJewels(board: Board): Board {
         val positions = mutableListOf<Position>()
         board.forEach { pos, cell ->
@@ -305,7 +305,7 @@ class GameEngine(
             )
             if (MoveFinder.hasAnyMove(candidate)) return candidate
         }
-        // Shuffling alone cannot help (degenerate palette); regenerate the jewels.
+
         val regenerated = board.withAll(
             positions.associateWith { pos ->
                 board[pos].copy(piece = PieceInstance(idGen.next(), Piece.Jewel(generator.nextColor())))
@@ -314,12 +314,12 @@ class GameEngine(
         return if (MoveFinder.hasAnyMove(regenerated)) regenerated else board
     }
 
-    // ---------------------------------------------------------------- showtime
 
-    /**
-     * Joker Showtime: transform a few jewels into specials, then the Joker plays an
-     * automatic chain on the board's most common color.
-     */
+
+
+
+
+
     fun resolveShowtime(board: Board): Resolution {
         val steps = mutableListOf<BoardStep>()
         val events = MoveEvents()
@@ -339,7 +339,7 @@ class GameEngine(
             events.addSpecialCreated(giftTypes[i])
         }
 
-        // The Joker's automatic chain: clear a handful of the most common color.
+
         val topColor = SpecialEngine.topColors(next, 1).firstOrNull()
         if (topColor != null) {
             val targets = SpecialEngine.allOfColors(next, listOf(topColor))
@@ -372,9 +372,9 @@ class GameEngine(
         return Resolution(steps, events, ensureMovesAvailable(next, steps, events))
     }
 
-    // ---------------------------------------------------------------- boosters
 
-    /** Royal Hammer: obliterate one cell (piece, lock and tile). Never a chest. */
+
+
     fun applyHammer(board: Board, pos: Position): Resolution? {
         val cell = board[pos]
         if (cell.piece == null && cell.lock == null && cell.tileHp == 0) return null
@@ -407,7 +407,7 @@ class GameEngine(
         return Resolution(steps, events, ensureMovesAvailable(finalBoard, steps, events))
     }
 
-    /** Color Fan: sweep every free jewel of one color off the board. */
+
     fun applyColorFan(board: Board, color: JewelColor): Resolution? {
         val targets = SpecialEngine.allOfColors(board, listOf(color))
         if (targets.isEmpty()) return null
@@ -431,7 +431,7 @@ class GameEngine(
         return Resolution(steps, events, ensureMovesAvailable(finalBoard, steps, events))
     }
 
-    /** Golden Key: open one padlock without spending a move. */
+
     fun applyKey(board: Board, pos: Position): Resolution? {
         val cell = board[pos]
         if (!cell.isLocked) return null
@@ -450,7 +450,7 @@ class GameEngine(
         return Resolution(steps, events, next)
     }
 
-    /** Shuffle Cards: reshuffle the free jewels without losing a move. */
+
     fun applyShuffleBooster(board: Board): Resolution {
         val steps = mutableListOf<BoardStep>()
         val events = MoveEvents()
@@ -461,7 +461,7 @@ class GameEngine(
     }
 }
 
-/** Builds the initial board for a level and guarantees it starts with a valid move. */
+
 object BoardFactory {
 
     fun create(level: LevelConfig, generator: JewelGenerator, idGen: IdGen, rng: Random): Board {
@@ -491,8 +491,8 @@ object BoardFactory {
                 'E' -> Cell(piece = PieceInstance(idGen.next(), Piece.Envelope), tileHp = tileHp)
                 'T' -> Cell(piece = PieceInstance(idGen.next(), Piece.Chest), tileHp = tileHp)
                 else -> {
-                    // Avoid seeding orthogonal clusters of 4+ so fresh boards
-                    // never open with an instant cascade.
+
+
                     val avoid = mutableSetOf<JewelColor>()
                     for (candidate in level.colors) {
                         if (clusterSizeWith(board(), pos, candidate) >= 4) avoid += candidate
@@ -516,7 +516,7 @@ object BoardFactory {
         return Board(cells = cells.toList())
     }
 
-    /** Size of the orthogonal same-color cluster [pos] would join if given [color]. */
+
     private fun clusterSizeWith(board: Board, pos: Position, color: JewelColor): Int {
         val visited = mutableSetOf(pos)
         val stack = ArrayDeque<Position>()

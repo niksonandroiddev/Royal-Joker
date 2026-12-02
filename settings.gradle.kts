@@ -24,4 +24,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "Royal Joker"
 include(":app")
- 

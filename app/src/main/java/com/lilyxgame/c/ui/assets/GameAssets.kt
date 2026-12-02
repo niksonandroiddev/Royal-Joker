@@ -13,11 +13,11 @@ import com.lilyxgame.c.game.model.JewelColor
 import com.lilyxgame.c.game.model.SpecialType
 import com.lilyxgame.c.ui.theme.JewelAccents
 
-/**
- * Central mapping from game entities to the supplied art, plus per-sprite crop
- * rectangles that trim empty margins (and a few stray pixels) so every gem
- * renders centered in its cell. The source PNGs themselves are never modified.
- */
+
+
+
+
+
 @Immutable
 data class Sprite(
     val bitmap: ImageBitmap,
@@ -42,7 +42,7 @@ class GameSprites(
     fun special(type: SpecialType): Sprite = specials.getValue(type)
 }
 
-/** Load every board sprite exactly once per composition tree. */
+
 @Composable
 fun rememberGameSprites(): GameSprites {
     val ruby = ImageBitmap.imageResource(R.drawable.jewel_ruby)
@@ -87,7 +87,7 @@ fun rememberGameSprites(): GameSprites {
     )
 }
 
-/** Accent color used for a jewel's glow, trail and particles. */
+
 val JewelColor.accent: Color
     get() = when (this) {
         JewelColor.RUBY -> JewelAccents.ruby
@@ -100,7 +100,7 @@ val JewelColor.accent: Color
         JewelColor.MOONSTONE -> JewelAccents.moonstone
     }
 
-/** Static drawable id for a jewel (collection screen, objective chips). */
+
 val JewelColor.drawableId: Int
     get() = when (this) {
         JewelColor.RUBY -> R.drawable.jewel_ruby
@@ -121,11 +121,11 @@ val SpecialType.drawableId: Int
         SpecialType.RAINBOW_PRISM -> R.drawable.special_rainbow_prism
     }
 
-/** Dedicated art exists only for the Golden Key; the rest use glyphs in slots. */
+
 val BoosterType.iconDrawableId: Int?
     get() = if (this == BoosterType.GOLDEN_KEY) R.drawable.booster_golden_key else null
 
-/** Emoji glyph fallback for boosters without a dedicated sprite. */
+
 val BoosterType.glyph: String
     get() = when (this) {
         BoosterType.GOLDEN_KEY -> "🗝"

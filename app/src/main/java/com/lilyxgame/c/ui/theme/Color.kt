@@ -3,25 +3,39 @@ package com.lilyxgame.c.ui.theme
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
-// The masquerade vault palette, sampled from the supplied art.
-val VaultNight = Color(0xFF160828)
-val VaultDeep = Color(0xFF241040)
-val VaultPanel = Color(0xFF2E1550)
-val RoyalPurple = Color(0xFF4A1F78)
-val NeonMagenta = Color(0xFFE24BD1)
-val NeonViolet = Color(0xFFA85BFF)
-val Gold = Color(0xFFF3C13A)
-val GoldBright = Color(0xFFFFE08A)
-val GoldDark = Color(0xFF9C6D14)
-val TextCream = Color(0xFFFFF3D6)
-val TextLavender = Color(0xFFCBB3E8)
-val DangerRed = Color(0xFFE23B4E)
+
+
+
+val VelvetNight = Color(0xFF1B0410)
+val VelvetDeep = Color(0xFF340A1B)
+val VelvetPanel = Color(0xFF4E0F26)
+val RoyalCrimson = Color(0xFF9E1130)
+val CrimsonBright = Color(0xFFE01D3F)
+val Ember = Color(0xFFFF8A2B)
+val Gold = Color(0xFFFFC53D)
+val GoldBright = Color(0xFFFFE9A8)
+val GoldDark = Color(0xFF8A5A10)
+val TextCream = Color(0xFFFFF3DC)
+val TextRose = Color(0xFFEDBBA6)
+val DangerRed = Color(0xFFFF6B5A)
 val EmeraldGreen = Color(0xFF3ECF6F)
 
-val GoldGradient = Brush.verticalGradient(listOf(GoldBright, Gold, GoldDark))
-val MeterGradient = Brush.horizontalGradient(listOf(NeonMagenta, NeonViolet, GoldBright))
 
-/** Accent color for each jewel, used for glows, trails and particles. */
+val TextGlow = Color(0xE6220208)
+
+
+val CardVelvet = Color(0xC0300818)
+
+
+val CardVelvetActive = Color(0xCC6E1226)
+
+
+val ScrimVelvet = Color(0xCC160208)
+
+val GoldGradient = Brush.verticalGradient(listOf(GoldBright, Gold, GoldDark))
+val MeterGradient = Brush.horizontalGradient(listOf(CrimsonBright, Ember, GoldBright))
+
+
 object JewelAccents {
     val ruby = Color(0xFFFF3B4E)
     val sapphire = Color(0xFF3B7BFF)

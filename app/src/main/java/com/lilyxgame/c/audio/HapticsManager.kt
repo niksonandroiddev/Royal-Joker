@@ -6,7 +6,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 
-/** Light, settings-gated haptic feedback. */
+
 class HapticsManager(context: Context) {
 
     @Volatile
@@ -22,16 +22,16 @@ class HapticsManager(context: Context) {
         }
     }.getOrNull()
 
-    /** Tiny tick while extending a chain. */
+
     fun tick() = vibrate(8, 60)
 
-    /** Chain released / obstacle broken. */
+
     fun light() = vibrate(18, 120)
 
-    /** Special piece detonated. */
+
     fun medium() = vibrate(32, 180)
 
-    /** Combos, Showtime, victory. */
+
     fun heavy() = vibrate(60, 255)
 
     private fun vibrate(millis: Long, amplitude: Int) {

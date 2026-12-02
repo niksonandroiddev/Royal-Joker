@@ -6,16 +6,16 @@ import androidx.compose.runtime.Composable
 
 private val VaultColorScheme = darkColorScheme(
     primary = Gold,
-    onPrimary = VaultNight,
-    secondary = NeonMagenta,
+    onPrimary = VelvetNight,
+    secondary = Ember,
     onSecondary = TextCream,
-    tertiary = NeonViolet,
-    background = VaultNight,
+    tertiary = CrimsonBright,
+    background = VelvetNight,
     onBackground = TextCream,
-    surface = VaultDeep,
+    surface = VelvetDeep,
     onSurface = TextCream,
-    surfaceVariant = VaultPanel,
-    onSurfaceVariant = TextLavender,
+    surfaceVariant = VelvetPanel,
+    onSurfaceVariant = TextRose,
     error = DangerRed
 )
 

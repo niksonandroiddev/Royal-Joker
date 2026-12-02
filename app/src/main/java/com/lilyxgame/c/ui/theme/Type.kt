@@ -62,6 +62,6 @@ val Typography = Typography(
     )
 )
 
-/** Display text with a soft glow/drop shadow for readability over busy art. */
+
 fun TextStyle.withGlow(glow: Color, radius: Float = 12f): TextStyle =
     copy(shadow = Shadow(color = glow, offset = Offset(0f, 2f), blurRadius = radius))

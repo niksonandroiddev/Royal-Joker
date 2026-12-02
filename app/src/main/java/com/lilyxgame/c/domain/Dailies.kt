@@ -5,12 +5,12 @@ import com.lilyxgame.c.game.model.JewelColor
 import com.lilyxgame.c.game.model.SpecialType
 import kotlin.random.Random
 
-/** What a daily challenge counts. */
+
 enum class ChallengeKind {
-    COLLECT_COLOR,      // param = JewelColor ordinal
-    CREATE_SPECIALS,    // param = SpecialType ordinal, -1 = any
+    COLLECT_COLOR,
+    CREATE_SPECIALS,
     WIN_LEVELS,
-    LONG_CHAIN,         // target chains of length >= param
+    LONG_CHAIN,
     ACTIVATE_SHOWTIME,
     BREAK_OBSTACLES,
     EARN_SCORE,
@@ -83,7 +83,7 @@ data class DailyChallengeState(
 
 object DailyChallengeGenerator {
 
-    /** Three deterministic challenges for a given day. */
+
     fun generate(epochDay: Long): DailyChallengeState {
         val rng = Random(epochDay * 7919 + 42)
         val colors = listOf(
@@ -105,25 +105,25 @@ object DailyChallengeGenerator {
         return DailyChallengeState(epochDay, pool.take(3))
     }
 
-    /** Refresh when the calendar day changed; otherwise keep current progress. */
+
     fun refreshed(current: DailyChallengeState, today: Long): DailyChallengeState =
         if (current.epochDay == today && current.challenges.size == 3) current else generate(today)
 }
 
-// ---------------------------------------------------------------- daily gift
+
 
 data class DailyGiftState(
     val lastClaimEpochDay: Long = -1,
-    /** Position on the 7-day track, 0-based; advances on each claim, wraps after 7. */
+
     val streakIndex: Int = 0,
     val totalClaims: Int = 0
 ) {
     fun canClaim(today: Long): Boolean = today != lastClaimEpochDay
 
-    /**
-     * Claim today's gift. Missing days never resets the track position -
-     * the player simply resumes where they left off.
-     */
+
+
+
+
     fun claim(today: Long): Pair<DailyGiftState, RewardBundle>? {
         if (!canClaim(today)) return null
         val reward = DailyGifts.rewardFor(streakIndex)
@@ -139,7 +139,7 @@ data class DailyGiftState(
 object DailyGifts {
     const val TRACK_LENGTH = 7
 
-    /** Escalating 7-day track; day 7 is the grand gift. */
+
     fun rewardFor(index: Int): RewardBundle = when (index) {
         0 -> RewardBundle(xp = 40)
         1 -> RewardBundle(xp = 50, collectionPoints = 10)

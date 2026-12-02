@@ -17,13 +17,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/** A reward the UI should celebrate (gift claim, chest, milestone...). */
+
 data class RewardCelebration(val title: String, val reward: RewardBundle)
 
-/**
- * Shared view-model for all meta screens (menu, map, collection, profile...).
- * Gameplay has its own [com.lilyxgame.c.presentation.game.GameViewModel].
- */
+
+
+
+
 class AppViewModel(
     private val repository: SaveRepository,
     private val clock: GameClock,
@@ -39,14 +39,14 @@ class AppViewModel(
     val today: Long get() = clock.todayEpochDay()
 
     init {
-        // Keep audio/haptics gates in sync with settings.
+
         viewModelScope.launch {
             repository.save.collect { data ->
                 soundManager.soundEnabled = data.settings.soundEnabled
                 hapticsManager.enabled = data.settings.hapticsEnabled
             }
         }
-        // Roll daily challenges forward on app start.
+
         viewModelScope.launch {
             repository.update { data ->
                 data.copy(
@@ -62,7 +62,7 @@ class AppViewModel(
         _celebration.value = null
     }
 
-    // ------------------------------------------------------------- settings
+
 
     fun setMusic(enabled: Boolean) = updateSettings { it.copy(musicEnabled = enabled) }
     fun setSound(enabled: Boolean) = updateSettings { it.copy(soundEnabled = enabled) }
@@ -83,7 +83,7 @@ class AppViewModel(
         }
     }
 
-    // --------------------------------------------------------------- claims
+
 
     fun claimDailyGift() {
         viewModelScope.launch {
@@ -123,7 +123,7 @@ class AppViewModel(
         }
     }
 
-    // ---------------------------------------------------------------- audio
+
 
     fun click() {
         soundManager.play(com.lilyxgame.c.audio.Sfx.CLICK)

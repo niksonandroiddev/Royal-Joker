@@ -3,9 +3,9 @@ package com.lilyxgame.c.game.level
 import com.lilyxgame.c.game.model.JewelColor
 import com.lilyxgame.c.game.model.SpecialType
 
-/**
- * Reusable level objective types. Progress is tracked by [com.lilyxgame.c.game.engine.ObjectiveEngine].
- */
+
+
+
 sealed class Objective {
     abstract val target: Int
 

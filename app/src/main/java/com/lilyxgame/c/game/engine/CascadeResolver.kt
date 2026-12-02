@@ -8,13 +8,13 @@ import com.lilyxgame.c.game.model.PieceInstance
 import com.lilyxgame.c.game.model.Position
 import kotlin.random.Random
 
-/** Monotonic id source for piece instances so the UI can track them across moves. */
+
 class IdGen(start: Long = 1L) {
     private var next = start
     fun next(): Long = next++
 }
 
-/** Weighted random jewels drawn from the level's palette. */
+
 class JewelGenerator(private val palette: List<JewelColor>, private val rng: Random) {
     private val totalWeight = palette.sumOf { it.spawnWeight }
 
@@ -27,7 +27,7 @@ class JewelGenerator(private val palette: List<JewelColor>, private val rng: Ran
         return palette.last()
     }
 
-    /** A color that differs from [avoid] when possible, to steer initial boards. */
+
     fun nextColorAvoiding(avoid: Set<JewelColor>): JewelColor {
         if (avoid.size >= palette.size) return nextColor()
         repeat(12) {
@@ -40,23 +40,23 @@ class JewelGenerator(private val palette: List<JewelColor>, private val rng: Ran
 
 object CascadeResolver {
 
-    /** Minimum orthogonally connected same-color cluster that auto-clears as a cascade. */
+
     const val CASCADE_CLUSTER = 6
 
     data class GravityResult(
         val board: Board,
-        /** Piece id -> (from, to). */
+
         val moves: Map<Long, Pair<Position, Position>>,
-        /** Landing position -> newly spawned piece. */
+
         val spawns: Map<Position, PieceInstance>
     ) {
         val any: Boolean get() = moves.isNotEmpty() || spawns.isNotEmpty()
     }
 
-    /**
-     * Pieces fall straight down within their column; locked cells are static anchors.
-     * Empty free slots at the top are refilled with fresh jewels from [generator].
-     */
+
+
+
+
     fun applyGravity(
         board: Board,
         generator: JewelGenerator,
@@ -73,7 +73,7 @@ object CascadeResolver {
                 .filter { !board[it].isLocked }
             val fallingPieces = freeRows.mapNotNull { pos -> board[pos].piece?.let { pos to it } }
 
-            // Compact to the bottom of the free slots, preserving order.
+
             val targetRows = freeRows.takeLast(fallingPieces.size)
             fallingPieces.forEachIndexed { i, (from, piece) ->
                 val to = targetRows[i]
@@ -102,7 +102,7 @@ object CascadeResolver {
         return GravityResult(board.withAll(changes), moves, spawns)
     }
 
-    /** Chests currently resting on the bottom row (ready for delivery). */
+
     fun chestsAtBottom(board: Board): Set<Position> = buildSet {
         val row = board.rows - 1
         for (col in 0 until board.cols) {
@@ -111,10 +111,10 @@ object CascadeResolver {
         }
     }
 
-    /**
-     * Orthogonally connected same-color clusters of at least [CASCADE_CLUSTER]
-     * free jewels. These auto-clear as cascades after a refill.
-     */
+
+
+
+
     fun findCascadeClusters(board: Board): List<Set<Position>> {
         val visited = mutableSetOf<Position>()
         val clusters = mutableListOf<Set<Position>>()

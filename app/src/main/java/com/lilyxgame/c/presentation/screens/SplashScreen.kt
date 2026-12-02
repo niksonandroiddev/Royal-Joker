@@ -32,12 +32,12 @@ import androidx.compose.ui.unit.dp
 import com.lilyxgame.c.R
 import com.lilyxgame.c.data.SaveRepository
 import com.lilyxgame.c.ui.components.FramedProgressBar
-import com.lilyxgame.c.ui.theme.TextLavender
-import com.lilyxgame.c.ui.theme.VaultNight
+import com.lilyxgame.c.ui.theme.TextRose
+import com.lilyxgame.c.ui.theme.VelvetNight
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
 
-/** Animated splash: the logo lands with a bounce while the save loads. */
+
 @Composable
 fun SplashScreen(onFinished: () -> Unit) {
     val repository: SaveRepository = koinInject()
@@ -64,7 +64,7 @@ fun SplashScreen(onFinished: () -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(VaultNight)
+            .background(VelvetNight)
     ) {
         Image(
             painter = painterResource(R.drawable.bg_main_menu),
@@ -81,6 +81,7 @@ fun SplashScreen(onFinished: () -> Unit) {
                 painter = painterResource(R.drawable.logo_classic_jewels),
                 contentDescription = "Classic Jewels",
                 modifier = Modifier
+                    .padding(bottom = 40.dp)
                     .fillMaxWidth(0.86f)
                     .graphicsLayer {
                         scaleX = logoScale.value
@@ -92,7 +93,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             Text(
                 "MASQUERADE HEIST",
                 style = MaterialTheme.typography.labelLarge,
-                color = TextLavender,
+                color = TextRose,
                 modifier = Modifier.graphicsLayer { alpha = logoAlpha.value }
             )
         }
@@ -107,7 +108,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             Text(
                 "Opening the vault…",
                 style = MaterialTheme.typography.labelMedium,
-                color = TextLavender,
+                color = TextRose,
                 modifier = Modifier.padding(top = 6.dp)
             )
         }

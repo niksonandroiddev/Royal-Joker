@@ -3,7 +3,7 @@ package com.lilyxgame.c.game.engine
 import com.lilyxgame.c.game.level.Objective
 import com.lilyxgame.c.game.model.SpecialType
 
-/** Live progress for one objective. */
+
 data class ObjectiveStatus(
     val objective: Objective,
     val progress: Int,
@@ -13,9 +13,9 @@ data class ObjectiveStatus(
     val fraction: Float get() = (progress.toFloat() / objective.target).coerceIn(0f, 1f)
 }
 
-/**
- * Tracks a level's objectives against the stream of [MoveEvents].
- */
+
+
+
 class ObjectiveEngine(private val objectives: List<Objective>) {
 
     private val progress = IntArray(objectives.size)

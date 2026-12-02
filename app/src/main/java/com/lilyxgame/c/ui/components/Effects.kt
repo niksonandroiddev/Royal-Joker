@@ -31,17 +31,18 @@ import androidx.compose.material3.Text
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import com.lilyxgame.c.game.engine.ClearFlair
+import com.lilyxgame.c.ui.theme.CrimsonBright
 import com.lilyxgame.c.ui.theme.Gold
 import com.lilyxgame.c.ui.theme.GoldBright
-import com.lilyxgame.c.ui.theme.NeonMagenta
+import com.lilyxgame.c.ui.theme.Ember
 import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.VaultNight
+import com.lilyxgame.c.ui.theme.TextGlow
 import com.lilyxgame.c.ui.theme.withGlow
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** One short-lived particle. Positions are in fraction-of-canvas units. */
+
 internal class Particle(
     var x: Float,
     var y: Float,
@@ -57,16 +58,16 @@ internal class Particle(
     val rect: Boolean = false
 )
 
-/**
- * Lightweight shared particle system. Screens hold one [ParticleState] and call
- * [ParticleState.burst] / [ParticleState.confetti]; the overlay animates only
- * while particles are alive and pauses off-foreground.
- */
+
+
+
+
+
 class ParticleState {
     internal val particles = mutableStateListOf<Particle>()
     internal var running by mutableStateOf(false)
 
-    /** Radial burst of sparks at ([cx], [cy]) in 0..1 canvas fractions. */
+
     fun burst(cx: Float, cy: Float, color: Color, count: Int = 10, speed: Float = 0.35f) {
         repeat(count) {
             val angle = Random.nextFloat() * 2f * Math.PI.toFloat()
@@ -85,9 +86,9 @@ class ParticleState {
         running = true
     }
 
-    /** Celebration confetti raining from the top. */
+
     fun confetti(count: Int = 60) {
-        val colors = listOf(Gold, GoldBright, NeonMagenta, Color(0xFF7B4BFF), Color(0xFF3BD9FF), TextCream)
+        val colors = listOf(Gold, GoldBright, Ember, CrimsonBright, Color(0xFF3BD9FF), TextCream)
         repeat(count) {
             particles += Particle(
                 x = Random.nextFloat(),
@@ -160,7 +161,7 @@ fun ParticleOverlay(state: ParticleState, modifier: Modifier = Modifier) {
     }
 }
 
-// ------------------------------------------------------------- score popups
+
 
 class ScorePopup(
     val id: Long,
@@ -203,7 +204,7 @@ private fun OnePopup(popup: ScorePopup, onDone: () -> Unit) {
         Text(
             text = popup.text,
             style = (if (popup.big) MaterialTheme.typography.titleLarge else MaterialTheme.typography.labelLarge)
-                .withGlow(VaultNight, 10f),
+                .withGlow(TextGlow, 10f),
             color = popup.color,
             modifier = Modifier
                 .align(Alignment.TopStart)
@@ -222,7 +223,7 @@ private fun OnePopup(popup: ScorePopup, onDone: () -> Unit) {
     }
 }
 
-/** Place by fractional coordinates, floating upward as [progress] advances. */
+
 private fun Modifier.layoutFraction(fx: Float, fy: Float, progress: Float): Modifier =
     layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
@@ -233,9 +234,9 @@ private fun Modifier.layoutFraction(fx: Float, fy: Float, progress: Float): Modi
         }
     }
 
-// ------------------------------------------------------------- combo banner
 
-/** Praise text for a clear step, or null for routine clears. */
+
+
 fun flairLabel(flair: ClearFlair): String? = when (flair) {
     ClearFlair.NORMAL -> null
     ClearFlair.NICE -> "NICE!"
@@ -269,7 +270,7 @@ fun ComboBannerOverlay(state: BannerState, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(
             text = text,
-            style = MaterialTheme.typography.displayMedium.withGlow(NeonMagenta, 22f),
+            style = MaterialTheme.typography.displayMedium.withGlow(TextGlow, 22f),
             color = GoldBright,
             textAlign = TextAlign.Center,
             modifier = Modifier.graphicsLayer {
@@ -287,7 +288,7 @@ fun ComboBannerOverlay(state: BannerState, modifier: Modifier = Modifier) {
     }
 }
 
-// ---------------------------------------------------------- animated counter
+
 
 @Composable
 fun AnimatedCounter(
@@ -308,9 +309,9 @@ fun AnimatedCounter(
     )
 }
 
-// ------------------------------------------------------------------- shake
 
-/** Screen-shake driven by a trigger counter; magnitude in pixels. */
+
+
 @Composable
 fun Modifier.shake(trigger: Int, magnitude: Float = 12f): Modifier {
     val offset = remember { Animatable(0f) }

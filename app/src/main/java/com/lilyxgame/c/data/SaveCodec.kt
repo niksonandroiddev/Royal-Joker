@@ -18,11 +18,11 @@ import com.lilyxgame.c.game.model.JewelColor
 import org.json.JSONArray
 import org.json.JSONObject
 
-/**
- * Hand-rolled JSON persistence over org.json (present on Android and in JVM tests).
- * Decoding is defensive: any malformed section falls back to its default so a
- * corrupted save never crashes the game or wipes unrelated progress.
- */
+
+
+
+
+
 object SaveCodec {
 
     fun encode(save: SaveData): String {

@@ -44,10 +44,12 @@ import com.lilyxgame.c.presentation.AppViewModel
 import com.lilyxgame.c.ui.components.CircleGlyphButton
 import com.lilyxgame.c.ui.components.FramedProgressBar
 import com.lilyxgame.c.ui.components.ImageTextButton
+import com.lilyxgame.c.ui.theme.CardVelvet
+import com.lilyxgame.c.ui.theme.Ember
 import com.lilyxgame.c.ui.theme.GoldBright
-import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.TextLavender
-import com.lilyxgame.c.ui.theme.VaultNight
+import com.lilyxgame.c.ui.theme.TextGlow
+import com.lilyxgame.c.ui.theme.TextRose
+import com.lilyxgame.c.ui.theme.VelvetNight
 import com.lilyxgame.c.ui.theme.withGlow
 import org.koin.androidx.compose.koinViewModel
 
@@ -78,7 +80,7 @@ fun MainMenuScreen(
         label = "giftPulse"
     )
 
-    Box(Modifier.fillMaxSize().background(VaultNight)) {
+    Box(Modifier.fillMaxSize().background(VelvetNight)) {
         Image(
             painter = painterResource(R.drawable.bg_main_menu),
             contentDescription = null,
@@ -96,13 +98,13 @@ fun MainMenuScreen(
         ) {
             Spacer(Modifier.height(6.dp))
 
-            // Rank banner.
+
             val interaction = remember { MutableInteractionSource() }
             Row(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0x99190A30))
+                    .background(CardVelvet)
                     .clickable(interaction, null, onClick = onProfile)
                     .padding(horizontal = 14.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -122,7 +124,7 @@ fun MainMenuScreen(
                 }
                 Column(horizontalAlignment = Alignment.End) {
                     Text("★ ${save.progress.totalStars}", style = MaterialTheme.typography.titleMedium, color = GoldBright)
-                    Text("${save.xp} XP", style = MaterialTheme.typography.labelSmall, color = TextLavender)
+                    Text("${save.xp} XP", style = MaterialTheme.typography.labelSmall, color = TextRose)
                 }
             }
 
@@ -138,39 +140,39 @@ fun MainMenuScreen(
             ImageTextButton(
                 text = "PLAY",
                 onClick = onPlay,
-                modifier = Modifier.fillMaxWidth(0.72f),
-                fontScale = 1.25f
+                modifier = Modifier.fillMaxWidth(0.66f),
+                fontScale = 1.15f
             )
             Spacer(Modifier.height(10.dp))
-            Row(Modifier.fillMaxWidth(0.92f), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ImageTextButton("COLLECTION", onCollection, Modifier.weight(1f), primary = false, fontScale = 0.8f)
-                ImageTextButton("CHALLENGES", onChallenges, Modifier.weight(1f), primary = false, fontScale = 0.8f)
+            Row(Modifier.fillMaxWidth(0.9f), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ImageTextButton("COLLECTION", onCollection, Modifier.weight(1f), primary = false)
+                ImageTextButton("CHALLENGES", onChallenges, Modifier.weight(1f), primary = false)
             }
-            Spacer(Modifier.height(6.dp))
-            Row(Modifier.fillMaxWidth(0.92f), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ImageTextButton("ACHIEVEMENTS", onAchievements, Modifier.weight(1f), primary = false, fontScale = 0.72f)
-                ImageTextButton("RECORDS", onRecords, Modifier.weight(1f), primary = false, fontScale = 0.8f)
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth(0.9f), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ImageTextButton("ACHIEVEMENTS", onAchievements, Modifier.weight(1f), primary = false)
+                ImageTextButton("RECORDS", onRecords, Modifier.weight(1f), primary = false)
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(14.dp))
 
-            // Bottom utility row.
+
             Row(
                 Modifier.fillMaxWidth(0.94f),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                CircleGlyphButton("⚙", onSettings, Modifier.width(52.dp))
-                CircleGlyphButton("?", onHowToPlay, Modifier.width(52.dp))
-                CircleGlyphButton("🎭", onProfile, Modifier.width(52.dp))
+                CircleGlyphButton("⚙", onSettings, Modifier.width(46.dp), fontScale = 0.9f)
+                CircleGlyphButton("?", onHowToPlay, Modifier.width(46.dp), fontScale = 0.9f)
+                CircleGlyphButton("🎭", onProfile, Modifier.width(46.dp), fontScale = 0.9f)
 
-                // Daily gift with badge.
+
                 Box {
                     val giftInteraction = remember { MutableInteractionSource() }
                     Image(
                         painter = painterResource(R.drawable.reward_daily_gift),
                         contentDescription = "Daily Gift",
                         modifier = Modifier
-                            .size(62.dp)
+                            .size(54.dp)
                             .graphicsLayer {
                                 if (giftReady) {
                                     scaleX = giftPulse
@@ -185,10 +187,10 @@ fun MainMenuScreen(
                                 .align(Alignment.TopEnd)
                                 .size(18.dp)
                                 .clip(RoundedCornerShape(9.dp))
-                                .background(Color(0xFFE23B4E)),
+                                .background(Ember),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("!", style = MaterialTheme.typography.labelSmall, color = TextCream)
+                            Text("!", style = MaterialTheme.typography.labelSmall, color = VelvetNight)
                         }
                     }
                 }
@@ -196,8 +198,8 @@ fun MainMenuScreen(
             Spacer(Modifier.height(14.dp))
             Text(
                 "A fictional puzzle adventure · no purchases, ever",
-                style = MaterialTheme.typography.labelSmall,
-                color = TextLavender.copy(alpha = 0.8f),
+                style = MaterialTheme.typography.labelSmall.withGlow(TextGlow, 6f),
+                color = TextRose,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(8.dp))

@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +43,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import com.lilyxgame.c.R
@@ -50,11 +52,11 @@ import com.lilyxgame.c.ui.theme.Gold
 import com.lilyxgame.c.ui.theme.GoldBright
 import com.lilyxgame.c.ui.theme.MeterGradient
 import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.VaultNight
+import com.lilyxgame.c.ui.theme.TextGlow
 import com.lilyxgame.c.ui.theme.withGlow
 import kotlin.math.roundToInt
 
-/** Guard against rapid double-taps anywhere in the UI. */
+
 @Composable
 fun rememberDebounced(intervalMs: Long = 450L, action: () -> Unit): () -> Unit {
     val lastClick = remember { mutableLongStateOf(0L) }
@@ -66,6 +68,11 @@ fun rememberDebounced(intervalMs: Long = 450L, action: () -> Unit): () -> Unit {
         }
     }
 }
+
+
+
+private const val PRIMARY_ASPECT = 640f / 160f
+private const val SECONDARY_ASPECT = 480f / 140f
 
 @Composable
 fun ImageTextButton(
@@ -79,15 +86,14 @@ fun ImageTextButton(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (pressed && enabled) 0.93f else 1f,
+        targetValue = if (pressed && enabled) 0.94f else 1f,
         animationSpec = spring(stiffness = 900f),
         label = "buttonScale"
     )
     val debounced = rememberDebounced(action = onClick)
-    val aspect = if (primary) 659f / 255f else 404f / 212f
     Box(
         modifier = modifier
-            .aspectRatio(aspect)
+            .aspectRatio(if (primary) PRIMARY_ASPECT else SECONDARY_ASPECT)
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
@@ -109,15 +115,22 @@ fun ImageTextButton(
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.FillBounds
         )
+
+
+
         Text(
             text = text,
-            style = MaterialTheme.typography.titleLarge.withGlow(VaultNight, 8f),
+            style = MaterialTheme.typography.titleLarge.withGlow(TextGlow, 7f),
             color = TextCream,
-            fontSize = MaterialTheme.typography.titleLarge.fontSize * fontScale,
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = 8.sp,
+                maxFontSize = MaterialTheme.typography.titleLarge.fontSize * fontScale,
+                stepSize = 0.5.sp
+            ),
             textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth(0.86f)
-                .offset(y = (-2).dp)
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.fillMaxWidth(0.72f)
         )
     }
 }
@@ -163,41 +176,45 @@ fun CircleGlyphButton(
         )
         Text(
             text = glyph,
-            style = MaterialTheme.typography.titleLarge.withGlow(VaultNight, 6f),
+            style = MaterialTheme.typography.titleLarge.withGlow(TextGlow, 6f),
             fontSize = MaterialTheme.typography.titleLarge.fontSize * fontScale,
             color = glyphColor
         )
     }
 }
 
-/** The gold ribbon with a serif title, used as a screen/dialog header. */
+
 @Composable
 fun RibbonTitle(text: String, modifier: Modifier = Modifier, fontScale: Float = 1f) {
-    Box(modifier = modifier.aspectRatio(367f / 183f), contentAlignment = Alignment.Center) {
+    Box(modifier = modifier.aspectRatio(640f / 180f), contentAlignment = Alignment.Center) {
         Image(
             painter = painterResource(R.drawable.ui_title_ribbon),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Fit
         )
-        // Long titles shrink instead of wrapping outside the ribbon.
-        val lengthScale = (10f / text.length.coerceAtLeast(1)).coerceIn(0.55f, 1f)
+
+
         Text(
             text = text,
-            style = MaterialTheme.typography.titleLarge.withGlow(VaultNight, 8f),
-            fontSize = MaterialTheme.typography.titleLarge.fontSize * fontScale * lengthScale,
+            style = MaterialTheme.typography.titleLarge.withGlow(TextGlow, 8f),
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = 8.sp,
+                maxFontSize = MaterialTheme.typography.titleLarge.fontSize * fontScale,
+                stepSize = 0.5.sp
+            ),
             color = TextCream,
             textAlign = TextAlign.Center,
             maxLines = 1,
             softWrap = false,
             modifier = Modifier
-                .fillMaxWidth(0.7f)
-                .offset(y = 2.dp)
+                .fillMaxWidth(0.62f)
+                .offset(y = (-1).dp)
         )
     }
 }
 
-/** Dark ornate capsule for HUD values (score, moves, meter...). */
+
 @Composable
 fun HudCapsule(
     modifier: Modifier = Modifier,
@@ -215,11 +232,11 @@ fun HudCapsule(
     }
 }
 
-/**
- * The ornate purple dialog panel. The frame art stretches with the panel, so
- * content is inset by *fractions* of the final size — the crown ornament owns
- * roughly the top seventh of the art at any scale.
- */
+
+
+
+
+
 @Composable
 fun PanelBox(
     modifier: Modifier = Modifier,
@@ -234,9 +251,9 @@ fun PanelBox(
         )
         Box(
             Modifier.layout { measurable, constraints ->
-                val topFrac = 0.185f
+                val topFrac = 0.115f
                 val bottomFrac = 0.115f
-                val sideFrac = 0.10f
+                val sideFrac = 0.09f
                 val maxWidth = constraints.maxWidth
                 val innerWidth = (maxWidth * (1f - 2f * sideFrac)).toInt()
                 val placeable = measurable.measure(
@@ -254,7 +271,7 @@ fun PanelBox(
     }
 }
 
-/** Progress bar with the supplied jeweled frame and an animated shine. */
+
 @Composable
 fun FramedProgressBar(
     fraction: Float,
@@ -262,19 +279,19 @@ fun FramedProgressBar(
     fillBrush: androidx.compose.ui.graphics.Brush = MeterGradient,
     shine: Float = -1f
 ) {
-    Box(modifier = modifier.aspectRatio(370f / 89f)) {
+    Box(modifier = modifier.aspectRatio(640f / 100f)) {
         Box(
             Modifier
                 .fillMaxSize()
                 .drawBehind {
-                    // Inner track area inside the frame art.
-                    val left = size.width * 0.075f
-                    val right = size.width * 0.925f
-                    val top = size.height * 0.30f
-                    val bottom = size.height * 0.72f
+
+                    val left = size.width * 0.055f
+                    val right = size.width * 0.945f
+                    val top = size.height * 0.27f
+                    val bottom = size.height * 0.73f
                     val radius = (bottom - top) / 2f
                     drawRoundRect(
-                        color = Color(0x66120524),
+                        color = Color(0xB2260309),
                         topLeft = Offset(left, top),
                         size = androidx.compose.ui.geometry.Size(right - left, bottom - top),
                         cornerRadius = androidx.compose.ui.geometry.CornerRadius(radius)
@@ -309,7 +326,7 @@ fun FramedProgressBar(
     }
 }
 
-/** Simple star glyphs row (level nodes, dialogs, lists). */
+
 @Composable
 fun StarRow(
     stars: Int,
@@ -324,16 +341,16 @@ fun StarRow(
                 fontSize = androidx.compose.ui.unit.TextUnit(
                     starSize.value, androidx.compose.ui.unit.TextUnitType.Sp
                 ),
-                color = if (index < stars) Gold else Color(0x50FFFFFF),
+                color = if (index < stars) Gold else Color(0x40FFE9A8),
                 style = MaterialTheme.typography.labelLarge.withGlow(
-                    if (index < stars) Color(0xAA7A4A00) else Color.Transparent, 6f
+                    if (index < stars) Color(0xCC3A1000) else Color.Transparent, 6f
                 )
             )
         }
     }
 }
 
-/** Draw a cropped sprite region scaled to fit, centered. */
+
 fun DrawScope.drawSprite(
     sprite: Sprite,
     dstSize: Float,
@@ -356,7 +373,7 @@ fun DrawScope.drawSprite(
     )
 }
 
-/** A sprite as a standalone composable (objective chips, dialogs). */
+
 @Composable
 fun SpriteIcon(sprite: Sprite, modifier: Modifier = Modifier, alpha: Float = 1f) {
     Box(

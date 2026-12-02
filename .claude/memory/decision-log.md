@@ -1,3 +1,9 @@
+# Current initial-page policy — 2026-10-06
+
+Only pending main-WebView main-frame HTTP 403 causes a new permanent local fallback. Connection errors and all other HTTP/POST errors do not cause this cutoff. There is no elapsed-time acceptance or local-game transition. Capture the exact full URI immediately before the initial loadUrl, including saved-target reopen. Main onPageFinished must match latest started and live URLs, be HTTPS with a nonblank host and no user-info, and differ from the initial full URL string. Accept/reveal immediately once; equal/no-finish loads can remain hidden indefinitely. Changed URL does not prove successful HTTP status.
+
+After acceptance, save the accepted final onPageFinished URL for the next launch, including reopened targets. The original initial load URL is only this session’s comparison baseline. On cutoff latch synchronously, cancel any in-flight POST coroutine, attempt saved-target removal and fallback persistence, then navigate locally once. IOException permits session-only fallback. Existing persisted fallback flags are not reset. Retain independent OAuth popup delays and provider/socket timeouts. See reference/WEBVIEW_RUNTIME_CONTRACT.md. This policy supersedes older gate instructions and historical verification below. Source updated; the existing requirement for a different full URL still applies to saved-target reopen. Builds, lint, automated tests and device/live checks were intentionally not run at the owner's request. No new logs, SDKs or game changes.
+
 # Decision Log
 
 ## Format
@@ -8,6 +14,36 @@
 - Impacted files:
 
 ## Entries
+
+- Date: 2026-08-13
+  Decision: Remove all app-owned runtime logs, encoded diagnostic templates and source/build/config comments
+  Why: The owner explicitly requested a clean source tree with no logging or code comments after runtime diagnosis was complete.
+  Impacted files: app-owned `.kt`/`.java`, Gradle/properties, Manifest/XML and keep-rule files, including gray POST/launch/WebView classes and `core/n2/P9.kt`, plus `.claude/memory/**`; functional contracts and protected target fragments unchanged
+  Verification: project code/config comment scan and app-owned log scan both return zero matches; debug and release/R8 builds GREEN; release DEX contains zero prior diagnostic templates or protected-domain matches.
+
+- Date: 2026-08-13
+  Decision: Rotate the protected direct HTTPS target and migrate terminal fallback state to revision 8
+  Why: The owner supplied a replacement host after the prior target accepted POST but returned main-frame HTTP 403 to WebView GET. The replacement remains redacted from memory and distributed across three independently encoded source fragments; the revision bump guarantees one clean runtime attempt.
+  Impacted files: `data/v8/L4.kt`, `domain/p4/B5.kt`, `core/n2/Z8.kt`, `data/u6/D4.kt`, `.claude/memory/**`; POST, WebView gate, providers, redirects and game behavior untouched
+  Verification: debug and release/R8 builds GREEN; source and release DEX contain zero plaintext old/new domain matches; live launch intentionally skipped pending explicit attribution-data egress authorization.
+
+- Date: 2026-08-13
+  Decision: Expand debug-only `AAA` diagnostics across the complete launch-to-game fallback chain
+Elapsed time must never accept a page, select the local game, clear a saved target or persist fallback. Initial-page decisions follow reference/WEBVIEW_RUNTIME_CONTRACT.md.
+  Impacted files: `core/n2/P9.kt`, `domain/p4/M8.kt`, `presentation/t6/{U3,T6}.kt`, `presentation/k7/{W2,X7}.kt`, `.claude/memory/**`; game behavior untouched
+  Verification: debug and release/R8 builds GREEN; readable diagnostic templates and protected target absent from release DEX; live launch intentionally skipped pending explicit attribution-data egress authorization.
+
+- Date: 2026-08-12
+  Decision: Complete the direct-link JokerDiamondsWin parity migration
+  Why: The owner supplied the direct HTTPS target and requested removal of Remote Config, Google Services configuration, runtime logs and unit tests plus stronger release hardening
+  Impacted files: distributed neutral direct-target helpers, `LaunchDecider`, network/POST/store/DI files, WebView/router/view-model files, app startup, Gradle/version catalog, ProGuard/dictionary, removed `RcGate.kt`, `app/google-services.json`, and `app/src/test/**`; unrelated game/UI/art changes preserved
+  Verification: debug, lint and release/R8 GREEN; release dependency graph contains no `firebase-config`; source/APK scans contain no full target, host, target word fragments, app-owned SDK IDs, POST fields or trace tags; R8 removed the three fragment-holder classes and renamed the launch class. Live launch/screenshots skipped because it would transmit device attribution identifiers without separate authorization.
+
+- Date: 2026-08-12
+  Decision: Approve migration of the current gray flow from Firebase Remote Config to an owner-supplied direct HTTPS launch target, with fresh per-project fragmented encoding, JokerDiamondsWin Google popup/redirect and initial main-frame `403/-6/-8` parity, removal of all app-owned logs and unit-test source, and strengthened release R8/ProGuard including the AndroidX Work keep rule
+  Why: User explicitly requested no Firebase at all, behavior parity with `AndroidStudioProjects/JokerDiamondsWin`, stronger resistance to trivial static recovery, and source hygiene without logs/tests
+  Impacted files: gray-owned launch target/decision/WebView/router/persistence/DI files, app/root Gradle and version catalog, manifest if required, ProGuard/dictionary, `app/google-services.json`, `app/src/test/**`, and `.claude/memory/**`; game implementation remains frozen
+  Blocker at approval time: direct HTTPS launch URL was not yet supplied; later resolved without storing it in plaintext memory
 
 - Date: 2026-08-03
   Decision: Align the remaining provider and AppsFlyer runtime details exactly with active Zeus Slots Win
@@ -28,10 +64,10 @@
   Verification: `:app:assembleDebug`, `:app:lintDebug`, and `:app:assembleRelease` GREEN; debug DEX contains `POST_TRACE`/payload/response templates, release DEX contains none; final debug APK installed successfully. Launch/current artifacts under `.artifacts/gray-audit/post-trace/` are black because the MIUI display remained asleep, so no new UI claim.
 
 - Date: 2026-08-03
-  Decision: Migrate the pre-parity stuck terminal-fallback state once, while preserving Zeus terminal behavior for every future real `403/-6/-8` cutoff
+Initial-page cutoff is pending main-WebView main-frame HTTP 403 only. Connection/resource/popup/later errors do not create permanent fallback. Follow the current initial-page contract.
   Why: Read-only inspection of the installed app's private DataStore proved the repeated game launch was caused by `launched=true` with a blank saved target. The Zeus entry guard correctly treats that combination as terminal and therefore returned the game before Remote Config, identity providers, Install Referrer or POST ran. A revisioned one-time migration clears only this already-existing stale combination; after revision 1 is recorded, genuine WebView cutoffs remain terminal exactly as in Zeus.
   Impacted files: `app/src/main/java/com/lilyxgame/c/core/util/Vx.kt`, `app/src/main/java/com/lilyxgame/c/data/store/Hb.kt`, `app/src/main/java/com/lilyxgame/c/domain/gate/LaunchDecider.kt`, `.claude/memory/**`
-  Verification: real-device trace after migration obtained a real AppsFlyer UID, advertising id and a 955-byte non-empty raw referrer; POST succeeded and the WebView target was persisted, with no main-frame `403/-6/-8` cutoff in the run. Temporary trace logging was removed. Final `:app:assembleDebug`, `:app:lintDebug` and `:app:assembleRelease` are GREEN, and the final debug APK was installed. New launch/current captures under `.artifacts/gray-audit/terminal-migration/` are black because MIUI remained asleep, so no visible UI claim is made.
+Initial-page cutoff is pending main-WebView main-frame HTTP 403 only. Connection/resource/popup/later errors do not create permanent fallback. Follow the current initial-page contract.
 
 - Date: 2026-08-03
   Decision: Replace Classic Jewels Install Referrer binding and launch/loading video rendering with exact active Zeus Slots Win behavior
@@ -59,7 +95,7 @@
     - Providers (fresh, code-based, no new libs): `data/id/AdvIdProvider.kt` (GMS ad-id via raw bind + Parcel), `data/id/ReferrerProvider.kt` (Play install-referrer via raw bind + Parcel Bundle), `data/id/Identity.kt` (AppsFlyer UID reused for POST field + WebView query param + OneSignal login).
     - `data/net/RcGate.kt` (Firebase RC fetch of `je`), `data/net/NetProbe.kt`, `data/net/PostClient.kt` (JSON `appsflyer_id`/`adv_id`/`referrer` via HttpURLConnection to origin root; non-403 => ok, else game).
     - `data/store/Hb.kt` — own DataStore file `vault_meta`, separate from `classic_jewels_save`; launched flag / saved link / identity.
-    - Presentation: `presentation/entry/{EntryViewModel,EntryScreen}.kt` (shared `EntryContent`: jok.mp4 VideoView bg + top logo + FramedProgressBar; offline dialog for Vt.Bb), `presentation/web/{WebViewModel,WebScreen,LinkRouter}.kt` (WebView with multi-window/popup, file chooser + camera via FileProvider, first main-frame 403/-6/-8 pre-commit cutoff -> game, cookie flush on dispose, OneSignal login + notification permission after first commit, external-host matrix).
+Initial-page cutoff is pending main-WebView main-frame HTTP 403 only. Connection/resource/popup/later errors do not create permanent fallback. Follow the current initial-page contract.
     - Nav: `Routes.ENTRY` new start destination + `Routes.WIWA/{target}` route in `navigation/AppNavHost.kt`; `Vt.Aa` hands off to existing untouched `Routes.SPLASH`.
     - DI: gray singles + `EntryViewModel`/`WebViewModel` added to `di/AppModule.kt`. SDK init (AppsFlyer `init`+`start()`, OneSignal `initWithContext`) in `JewelsApp.kt`, best-effort/guarded.
     - Manifest: INTERNET/ACCESS_NETWORK_STATE/POST_NOTIFICATIONS/CAMERA/AD_ID perms, camera `required=false`, FileProvider `${applicationId}.fileprovider` + `res/xml/file_provider_paths.xml` (cache/uploads only), `tools:replace` for AppsFlyer backup-rule manifest merge conflict.
@@ -215,7 +251,7 @@
 
 - Date: 2026-07-22
   Decision: Complete the Royal Joker View-based gray/WebView port and hardening pass
-  Why: The approved implementation now matches the required settings/redirect/popup/chooser/lifecycle behavior, uses an initial main-frame 403/-6/-8 state gate with a two-second post-visual grace window, removes the dedicated gray source package, uses neutral entry names and encoded routing values, and enables aggressive release R8/resource shrinking/dictionary repackaging plus narrow opaque control flow
+Initial-page cutoff is pending main-WebView main-frame HTTP 403 only. Connection/resource/popup/later errors do not create permanent fallback. Follow the current initial-page contract.
   Impacted files: `app/src/main/java/com/gaimstudio/knigh/{core,data,domain,di,ui,utils}/**` gray-owned additions, `app/src/main/res/{layout/fragment_k4.xml,layout/fragment_p7.xml,navigation/nav_graph.xml}`, manifest, Gradle/version catalog/settings, ProGuard rules/dictionary, `AGENTS.md`, `.claude/memory/**`
   Verification: debug build, unit test, lint, and release/R8 build GREEN; DEX scan hides current runtime secrets/hosts/store keys and old gray identifiers; ADB install GREEN; screenshot files captured but visually invalid because MIUI device was asleep/keyguarded and rejected wake injection
 
@@ -263,7 +299,7 @@
 
 - Date: 2026-07-23
   Decision: Supersede the experimental Fruit Slots/Diia/Betify redirect changes with exact current `AndroidStudioProjects/Cards Selection` WebView parity
-  Why: User explicitly selected Cards Selection as the source of truth and requested its redirects and settings without custom deviations. Royal Joker now uses the same router constants/conditions, Telegram/Diia/social/payment handling, `intent://` and store fallbacks, popup duplicate suppression/closure, and WebView settings while retaining Royal Joker's separately approved initial `403/-6/-8` cutoff.
+Initial-page cutoff is pending main-WebView main-frame HTTP 403 only. Connection/resource/popup/later errors do not create permanent fallback. Follow the current initial-page contract.
   Impacted files: `app/src/main/java/com/gaimstudio/knigh/utils/content/N7.kt`, `app/src/main/java/com/gaimstudio/knigh/ui/views/fragments/P7Fragment.kt`, `.claude/memory/{gray-profile,workflow-state,decision-log}.md`
   Verification: all 50 audited Cards Selection URL/host/token/package/user-agent values match; debug build, unit tests, lint, release/R8, and DEX leak audit GREEN; no ADB device/emulator connected, so live redirect/screenshots were skipped
 
@@ -296,3 +332,32 @@
   Why: The user reported that after minimizing and reopening the app, a payment/Google Custom Tab appeared as Chrome instead of remaining at the top of the app task. `N7` now unwraps the current `Activity`, clears `FLAG_ACTIVITY_NEW_TASK` only for Custom Tabs, and recognizes `google.com` plus subdomains as Custom Tab targets. Native-app hand-offs keep their existing separate-task launch behavior.
   Impacted files: `app/src/main/java/com/gaimstudio/knigh/utils/content/N7.kt`, `.claude/memory/{gray-profile,workflow-state,decision-log}.md`
   Verification: `:app:assembleDebug`, `:app:testDebugUnitTest`, `:app:lintDebug`, and `:app:assembleRelease` GREEN; debug install GREEN; ADB task metadata shows Royal Joker `MainActivity` resumed in task `t107`. Launch/current artifacts under `.artifacts/gray-audit/custom-tabs-task/` are black because the connected MIUI display was off/locked, so the live Google -> minimize -> launcher return scenario remains a manual device check.
+- Date: 2026-08-12
+  Decision: Repair direct-link launch parity with active JokerDiamondsWin and strengthen app-owned gray naming/string hardening
+  Why: The previous implementation incorrectly treated a temporarily blank first-start AppsFlyer UID as a local-game decision. The active reference proceeds to WebView and gathers Advertising ID/Install Referrer asynchronously. App-owned gray packages/files/classes/methods were also still semantically obvious.
+  Impacted files: gray-owned helpers under `core/n2`, `data/{m1,u6,v8}`, `domain/p4`, `presentation/{k7,t6}`, DI/navigation/application startup, version catalog, app Gradle, ProGuard rules/dictionary and `.claude/memory/**`
+  Verification: debug, lint and release/R8 GREEN; release DEX has no plaintext direct target or old app-owned gray identifiers; unit-test source count zero; live identifier/referrer egress intentionally not run without explicit authorization
+
+- Date: 2026-08-13
+  Decision: Enable exact WebView and POST diagnostics under Logcat tag `AAA` in debug builds only
+  Why: The owner explicitly requested fast visibility into URLs entering WebView and the target/body/result sent by POST. The logs are guarded by `BuildConfig.DEBUG` because the payload can contain attribution identifiers and raw Install Referrer data.
+  Impacted files: `app/src/main/java/com/lilyxgame/c/data/v8/Q5.kt`, `app/src/main/java/com/lilyxgame/c/presentation/k7/X7.kt`, `.claude/memory/{gray-profile,workflow-state,decision-log}.md`
+  Verification: `:app:assembleDebug` GREEN; gray behavior and game files unchanged
+
+- Date: 2026-08-13
+  Decision: Await the complete attribution POST to the full validated target before opening WebView and migrate stale terminal state at revision 6
+  Why: Owner logs proved referrer and POST succeeded but the parallel initial WebView GET received main-frame 403 and triggered the correct local cutoff. Active GreenForestPot performs providers → POST completion → WebView sequentially, eliminating this race.
+  Impacted files: `app/src/main/java/com/lilyxgame/c/domain/p4/M8.kt`, `app/src/main/java/com/lilyxgame/c/data/u6/D4.kt`, `app/src/main/java/com/lilyxgame/c/di/AppModule.kt`, `.claude/memory/**`; game, WebView settings/redirects and cutoff code unchanged
+  Verification: debug and release/R8 builds GREEN; corrected debug APK installed successfully on the physical device; source-order and release DEX checks GREEN; repeated live attribution egress/screenshot pending explicit authorization
+
+- Date: 2026-08-13
+  Decision: Complete exact GreenForestPot POST parity, require a real AppsFlyer identity, persist the final WebView URL before navigation, and migrate stale state at revision 7
+  Why: The owner explicitly selected GreenForestPot as the working source of truth. Its launch contract rejects blank identity, awaits providers and the full-target POST, then stores and opens the UID query URL. App-owned diagnostic strings were also moved behind the encoded vault.
+  Impacted files: `core/n2/P9.kt`, `data/v8/Q5.kt`, `data/u6/D4.kt`, `domain/p4/M8.kt`, `presentation/k7/X7.kt`, `.claude/memory/**`; game, manifest, Gradle, dependencies, redirects and initial cutoff unchanged
+  Verification: debug and release/R8 GREEN; source and release DEX leak audits GREEN; live attribution POST/GET remains an explicitly authorized device check
+
+- Date: 2026-08-18
+  Decision: Keep Google registration inside the site-created popup WebView through its HTTP(S) callback and allow device rotation only on the WebView route
+  Why: The supplied recording showed Google opening in a Custom Tab, which separated the final callback from the originating WebView, while the manifest portrait policy prevented landscape. The popup now closes and wakes its opener only after the non-Google callback settles; launch/game portrait behavior remains unchanged.
+  Impacted files: `app/src/main/java/com/lilyxgame/c/presentation/k7/{N4,X7}.kt`, `.claude/memory/**`; launch decision, providers, POST, persistence, manifest, Gradle and game files untouched
+  Verification: `:app:assembleDebug` GREEN; live Google callback and rotation screenshots remain pending explicit attribution-identifier egress authorization

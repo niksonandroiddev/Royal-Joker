@@ -2,7 +2,7 @@ package com.lilyxgame.c.domain
 
 import com.lilyxgame.c.game.level.Chapters
 
-/** Long-term milestones shown beside the daily challenges. */
+
 enum class MilestoneId(
     val title: String,
     val description: String,
@@ -62,7 +62,7 @@ object Milestones {
     }.coerceAtMost(id.target)
 }
 
-/** Star-count chests claimable on the vault map. */
+
 object StarChests {
     data class StarChest(val starsRequired: Int, val reward: RewardBundle)
 

@@ -18,10 +18,10 @@ import java.io.IOException
 
 val Context.jewelsDataStore: DataStore<Preferences> by preferencesDataStore("classic_jewels_save")
 
-/**
- * Single source of truth for all persisted state. One JSON blob under one key,
- * updated atomically; corrupted content decodes to safe defaults.
- */
+
+
+
+
 class SaveRepository(
     private val dataStore: DataStore<Preferences>,
     scope: CoroutineScope
@@ -33,7 +33,7 @@ class SaveRepository(
         .map { prefs -> SaveCodec.decode(prefs[key]) }
         .stateIn(scope, SharingStarted.Eagerly, SaveData())
 
-    /** Suspends until the on-disk save has actually been read once. */
+
     suspend fun awaitLoaded(): SaveData {
         val prefs = runCatching { dataStore.data.first() }.getOrNull()
         return SaveCodec.decode(prefs?.get(key))
@@ -46,7 +46,7 @@ class SaveRepository(
         }
     }
 
-    /** Atomic update that also returns a computed result (rank-ups, rewards, ...). */
+
     suspend fun <R> updateWithResult(transform: (SaveData) -> Pair<SaveData, R>): R {
         var result: R? = null
         dataStore.edit { prefs ->

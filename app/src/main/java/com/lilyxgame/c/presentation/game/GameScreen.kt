@@ -12,6 +12,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -71,12 +72,14 @@ import com.lilyxgame.c.ui.components.ScorePopupOverlay
 import com.lilyxgame.c.ui.components.ScorePopupState
 import com.lilyxgame.c.ui.components.flairLabel
 import com.lilyxgame.c.ui.components.shake
+import com.lilyxgame.c.ui.theme.CardVelvet
 import com.lilyxgame.c.ui.theme.Gold
 import com.lilyxgame.c.ui.theme.GoldBright
-import com.lilyxgame.c.ui.theme.NeonMagenta
+import com.lilyxgame.c.ui.theme.Ember
 import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.TextLavender
-import com.lilyxgame.c.ui.theme.VaultNight
+import com.lilyxgame.c.ui.theme.TextRose
+import com.lilyxgame.c.ui.theme.VelvetNight
+import com.lilyxgame.c.ui.theme.TextGlow
 import com.lilyxgame.c.ui.theme.withGlow
 import com.lilyxgame.c.game.model.SpecialType
 import org.koin.androidx.compose.koinViewModel
@@ -104,7 +107,7 @@ fun GameScreen(
     val boardCols = state.board.cols.toFloat()
     val boardRows = state.board.rows.toFloat()
 
-    // ------------------------------------------------------------ FX wiring
+
     LaunchedEffect(viewModel) {
         viewModel.fx.collect { fx ->
             when (fx) {
@@ -157,7 +160,7 @@ fun GameScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .background(VaultNight)
+            .background(VelvetNight)
     ) {
         Image(
             painter = painterResource(R.drawable.bg_gameplay),
@@ -177,7 +180,10 @@ fun GameScreen(
         ) {
             GameHud(state, movesWarning, onPause = { viewModel.pause() })
             ObjectiveRow(state.objectives)
-            Spacer(Modifier.height(4.dp))
+
+
+
+            Spacer(Modifier.weight(0.8f))
 
             Box(Modifier.fillMaxWidth()) {
                 BoardView(
@@ -188,7 +194,7 @@ fun GameScreen(
                     onDragEnd = viewModel::onDragEnd,
                     onTap = viewModel::onCellTap
                 )
-                // Popups & particles live in board-space.
+
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -201,7 +207,7 @@ fun GameScreen(
 
             Spacer(Modifier.height(10.dp))
             ShowtimeMeter(state.meter)
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(1.2f))
             BoosterRow(
                 counts = state.boosterCounts,
                 armed = state.armedBooster,
@@ -212,7 +218,7 @@ fun GameScreen(
 
         ComboBannerOverlay(banner)
 
-        // Booster hint bar.
+
         AnimatedVisibility(
             visible = state.boosterNotice != null,
             enter = fadeIn(),
@@ -224,13 +230,13 @@ fun GameScreen(
             val interaction = remember { MutableInteractionSource() }
             Text(
                 text = state.boosterNotice.orEmpty(),
-                style = MaterialTheme.typography.labelLarge.withGlow(VaultNight, 8f),
+                style = MaterialTheme.typography.labelLarge.withGlow(TextGlow, 8f),
                 color = GoldBright,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .padding(horizontal = 24.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Color(0xD0221040))
+                    .background(CardVelvet)
                     .clickable(interaction, null) { viewModel.dismissBoosterNotice() }
                     .padding(horizontal = 16.dp, vertical = 8.dp)
             )
@@ -245,7 +251,7 @@ fun GameScreen(
     }
 }
 
-// -------------------------------------------------------------------- steps
+
 
 private fun handleStep(
     step: BoardStep,
@@ -274,7 +280,7 @@ private fun handleStep(
             val burstTargets = step.positions.take(14)
             for (pos in burstTargets) {
                 val (x, y) = fx(pos.col, pos.row)
-                particles.burst(x, y, if (big) NeonMagenta else GoldBright, count = if (big) 8 else 5)
+                particles.burst(x, y, if (big) Ember else GoldBright, count = if (big) 8 else 5)
             }
             val label = step.comboLabel ?: flairLabel(step.flair)
             if (label != null) {
@@ -333,7 +339,14 @@ private fun handleStep(
     }
 }
 
-// --------------------------------------------------------------------- HUD
+
+
+
+
+
+
+
+private const val CAPSULE_ASPECT = 420f / 110f
 
 @Composable
 private fun GameHud(state: GameUiState, movesWarning: Int, onPause: () -> Unit) {
@@ -346,45 +359,46 @@ private fun GameHud(state: GameUiState, movesWarning: Int, onPause: () -> Unit) 
         CircleGlyphButton(
             glyph = "⏸",
             onClick = onPause,
-            modifier = Modifier.width(44.dp)
+            modifier = Modifier.width(38.dp),
+            fontScale = 0.8f
         )
         Spacer(Modifier.width(8.dp))
-        HudCapsule(Modifier.weight(1.25f).aspectRatio(468f / 185f)) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("SCORE", style = MaterialTheme.typography.labelSmall, color = TextLavender)
-                AnimatedCounter(
-                    state.score,
-                    style = MaterialTheme.typography.titleMedium.withGlow(VaultNight, 6f),
-                    color = GoldBright
-                )
-            }
+        HudStat("SCORE", Modifier.weight(1f)) {
+            AnimatedCounter(
+                state.score,
+                style = MaterialTheme.typography.titleMedium.withGlow(TextGlow, 6f),
+                color = GoldBright
+            )
         }
-        Spacer(Modifier.width(8.dp))
-        HudCapsule(
-            Modifier
-                .weight(0.9f)
-                .aspectRatio(468f / 185f)
-                .shake(movesWarning, magnitude = 5f)
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("MOVES", style = MaterialTheme.typography.labelSmall, color = TextLavender)
-                Text(
-                    text = state.movesLeft.toString(),
-                    style = MaterialTheme.typography.titleMedium.withGlow(VaultNight, 6f),
-                    color = if (state.movesLeft <= 5) Color(0xFFFF7B6B) else TextCream
-                )
-            }
+        Spacer(Modifier.width(6.dp))
+        HudStat("MOVES", Modifier.weight(1f).shake(movesWarning, magnitude = 5f)) {
+            Text(
+                text = state.movesLeft.toString(),
+                style = MaterialTheme.typography.titleMedium.withGlow(TextGlow, 6f),
+                color = if (state.movesLeft <= 5) Ember else TextCream
+            )
         }
-        Spacer(Modifier.width(8.dp))
-        HudCapsule(Modifier.weight(0.8f).aspectRatio(468f / 185f)) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("LEVEL", style = MaterialTheme.typography.labelSmall, color = TextLavender)
-                Text(
-                    text = state.level.id.toString(),
-                    style = MaterialTheme.typography.titleMedium.withGlow(VaultNight, 6f),
-                    color = TextCream
-                )
-            }
+        Spacer(Modifier.width(6.dp))
+        HudStat("LEVEL", Modifier.weight(1f)) {
+            Text(
+                text = state.level.id.toString(),
+                style = MaterialTheme.typography.titleMedium.withGlow(TextGlow, 6f),
+                color = TextCream
+            )
+        }
+    }
+}
+
+@Composable
+private fun HudStat(label: String, modifier: Modifier = Modifier, value: @Composable () -> Unit) {
+    HudCapsule(
+        modifier = modifier.aspectRatio(CAPSULE_ASPECT),
+        contentPadding = PaddingValues(horizontal = 8.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(label, style = MaterialTheme.typography.labelSmall, color = TextRose)
+            Spacer(Modifier.width(5.dp))
+            value()
         }
     }
 }
@@ -411,7 +425,7 @@ private fun ObjectiveChip(status: ObjectiveStatus) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(if (status.done) Color(0x8827A045) else Color(0x88221040))
+            .background(if (status.done) Color(0xB2185C2E) else CardVelvet)
             .padding(horizontal = 8.dp, vertical = 4.dp)
     ) {
         val iconId = when (val objective = status.objective) {
@@ -438,7 +452,7 @@ private fun ObjectiveChip(status: ObjectiveStatus) {
         Text(
             text = if (status.done) "✓" else "${status.progress}/${status.objective.target}",
             style = MaterialTheme.typography.labelMedium,
-            color = if (status.done) Color(0xFFB9FFC8) else TextCream
+            color = if (status.done) Color(0xFF9BE8B0) else TextCream
         )
     }
 }
@@ -461,7 +475,7 @@ private fun ShowtimeMeter(meter: Int) {
             Text(
                 text = if (meter >= ScoreEngine.METER_MAX) "SHOWTIME READY!" else "JOKER SHOWTIME",
                 style = MaterialTheme.typography.labelSmall,
-                color = if (meter >= ScoreEngine.METER_MAX) NeonMagenta else TextLavender
+                color = if (meter >= ScoreEngine.METER_MAX) Ember else TextRose
             )
             FramedProgressBar(
                 fraction = meter.toFloat() / ScoreEngine.METER_MAX,
@@ -526,19 +540,19 @@ private fun BoosterSlot(type: BoosterType, count: Int, armed: Boolean, onTap: ()
                 modifier = Modifier.graphicsLayerScale(scale)
             )
         }
-        // Count badge.
+
         Box(
             Modifier
                 .align(Alignment.BottomEnd)
                 .size(20.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(if (count > 0) Gold else Color(0xFF5A4470)),
+                .background(if (count > 0) Gold else Color(0xFF5A2432)),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 count.toString(),
                 style = MaterialTheme.typography.labelSmall,
-                color = VaultNight
+                color = VelvetNight
             )
         }
         if (armed) {
@@ -546,7 +560,7 @@ private fun BoosterSlot(type: BoosterType, count: Int, armed: Boolean, onTap: ()
                 Modifier
                     .matchParentSize()
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Color(0x33FFE08A))
+                    .background(Color(0x38FFE9A8))
             )
         }
     }

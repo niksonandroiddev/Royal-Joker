@@ -38,16 +38,18 @@ import com.lilyxgame.c.R
 import com.lilyxgame.c.domain.DailyGifts
 import com.lilyxgame.c.presentation.AppViewModel
 import com.lilyxgame.c.ui.components.ImageTextButton
+import com.lilyxgame.c.ui.theme.CardVelvet
+import com.lilyxgame.c.ui.theme.CardVelvetActive
 import com.lilyxgame.c.ui.theme.Gold
 import com.lilyxgame.c.ui.theme.GoldBright
 import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.TextLavender
+import com.lilyxgame.c.ui.theme.TextRose
 import org.koin.androidx.compose.koinViewModel
 
 private val cardShape = RoundedCornerShape(16.dp)
-private val cardColor = Color(0xB2200E3C)
+private val cardColor = CardVelvet
 
-// -------------------------------------------------------------- daily gift
+
 
 @Composable
 fun DailyGiftScreen(onBack: () -> Unit) {
@@ -90,19 +92,19 @@ fun DailyGiftScreen(onBack: () -> Unit) {
                     if (canClaim) "A gift from the Joker awaits!"
                     else "Come back tomorrow for the next gift.",
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (canClaim) GoldBright else TextLavender,
+                    color = if (canClaim) GoldBright else TextRose,
                     textAlign = TextAlign.Center
                 )
                 Text(
                     "Gifts claimed: ${gift.totalClaims} · Missing a day never resets your track.",
                     style = MaterialTheme.typography.labelMedium,
-                    color = TextLavender,
+                    color = TextRose,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
                 )
                 Spacer(Modifier.height(10.dp))
 
-                // Seven-day track.
+
                 for (day in 0 until DailyGifts.TRACK_LENGTH) {
                     val reward = DailyGifts.rewardFor(day)
                     val isNext = day == gift.streakIndex
@@ -115,8 +117,8 @@ fun DailyGiftScreen(onBack: () -> Unit) {
                             .clip(cardShape)
                             .background(
                                 when {
-                                    isNext && canClaim -> Color(0xCC57307E)
-                                    day < gift.streakIndex -> Color(0x80233318)
+                                    isNext && canClaim -> CardVelvetActive
+                                    day < gift.streakIndex -> Color(0x99163D1F)
                                     else -> cardColor
                                 }
                             )
@@ -137,7 +139,7 @@ fun DailyGiftScreen(onBack: () -> Unit) {
                             Text(
                                 reward.describe().joinToString(" · "),
                                 style = MaterialTheme.typography.labelMedium,
-                                color = TextLavender
+                                color = TextRose
                             )
                         }
                         if (day < gift.streakIndex) {
@@ -163,7 +165,7 @@ fun DailyGiftScreen(onBack: () -> Unit) {
     }
 }
 
-// ------------------------------------------------------------- how to play
+
 
 @Composable
 fun HowToPlayScreen(onBack: () -> Unit) {

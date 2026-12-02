@@ -4,15 +4,15 @@ import com.lilyxgame.c.data.SaveData
 import com.lilyxgame.c.game.engine.MoveEvents
 import com.lilyxgame.c.game.model.JewelColor
 
-/**
- * Pure state transitions over [SaveData] for everything meta: XP, rank-ups,
- * rewards, victory/defeat bookkeeping, collections, achievements and dailies.
- */
+
+
+
+
 object MetaProgression {
 
-    // ------------------------------------------------------------- rewards
 
-    /** Apply the non-XP parts of a reward. */
+
+
     private fun SaveData.applyNonXp(reward: RewardBundle): SaveData {
         var next = this
         if (reward.boosters.isNotEmpty()) {
@@ -35,7 +35,7 @@ object MetaProgression {
         return next
     }
 
-    /** Add XP, auto-granting any crossed rank rewards. Rank rewards carry no XP. */
+
     fun addXp(save: SaveData, amount: Int): Pair<SaveData, List<MasqueradeRanks.Rank>> {
         if (amount <= 0) return save to emptyList()
         val after = save.xp + amount
@@ -46,32 +46,32 @@ object MetaProgression {
         return next to gained
     }
 
-    /** Grant a full reward bundle (gift, chest, achievement, milestone...). */
+
     fun grant(save: SaveData, reward: RewardBundle): Pair<SaveData, List<MasqueradeRanks.Rank>> {
         val (next, ranks) = addXp(save.applyNonXp(reward), reward.xp)
         return next to ranks
     }
 
-    // ----------------------------------------------------------- level end
+
 
     data class LevelOutcome(
         val save: SaveData,
         val xpGained: Int,
         val ranksGained: List<MasqueradeRanks.Rank>,
         val newAchievements: List<AchievementId>,
-        /** Mastery milestones crossed: color to new mastery level. */
+
         val masteryUps: List<Pair<JewelColor, Int>>,
         val completedChallenges: List<DailyChallenge>,
         val winStreak: Int
     )
 
-    /**
-     * All bookkeeping for a finished level.
-     *
-     * @param totals   merged MoveEvents of every move in the level
-     * @param bestChainByColor longest chain per chain-color achieved this level
-     * @param showtimes number of Showtime activations this level
-     */
+
+
+
+
+
+
+
     fun applyLevelEnd(
         save: SaveData,
         levelId: Int,
@@ -86,7 +86,7 @@ object MetaProgression {
     ): LevelOutcome {
         var next = save
 
-        // 1. Collection + mastery milestones.
+
         val masteryUps = mutableListOf<Pair<JewelColor, Int>>()
         var collection = next.collection
         var masteryRewards = RewardBundle()
@@ -100,7 +100,7 @@ object MetaProgression {
         }
         next = next.copy(collection = collection)
 
-        // 2. Progress, streak and stats.
+
         val firstClear = victory && !next.progress.isCompleted(levelId)
         if (victory) next = next.copy(progress = next.progress.record(levelId, stars, score))
         val streak = if (victory) next.winStreak + 1 else 0
@@ -116,7 +116,7 @@ object MetaProgression {
             bestWinStreak = maxOf(next.stats.bestWinStreak, streak)
         )
 
-        // 3. Daily challenges (refresh for today, then absorb this level).
+
         val dailyBefore = DailyChallengeGenerator.refreshed(next.dailyChallenges, today)
         val daily = dailyBefore.copy(
             challenges = dailyBefore.challenges.map { challenge ->
@@ -134,7 +134,7 @@ object MetaProgression {
         )
         next = next.copy(stats = stats, dailyChallenges = daily)
 
-        // 4. XP: victory pay + play bonuses + mastery rewards.
+
         var xpGained = 0
         if (victory) {
             xpGained += XpRules.forVictory(stars, firstClear, WinStreak.multiplier(save.winStreak))
@@ -148,7 +148,7 @@ object MetaProgression {
         val (afterXp, ranksGained) = addXp(next, xpGained)
         next = afterXp
 
-        // 5. Achievements unlocked by the new stats (auto-grant their rewards).
+
         val newAchievements = Achievements.newlyUnlocked(next.stats, next.unlockedAchievements)
         if (newAchievements.isNotEmpty()) {
             next = next.copy(unlockedAchievements = next.unlockedAchievements + newAchievements)
@@ -167,9 +167,9 @@ object MetaProgression {
         return LevelOutcome(next, xpGained, ranksGained, newAchievements, masteryUps, completedChallenges, streak)
     }
 
-    // -------------------------------------------------------------- claims
 
-    /** Claim a completed, unclaimed daily challenge by index. */
+
+
     fun claimChallenge(save: SaveData, index: Int, today: Long): Pair<SaveData, RewardBundle>? {
         val daily = DailyChallengeGenerator.refreshed(save.dailyChallenges, today)
         val challenge = daily.challenges.getOrNull(index) ?: return null
@@ -183,7 +183,7 @@ object MetaProgression {
         return next to challenge.reward
     }
 
-    /** Claim today's gift; also counts toward the Daily Devotee achievement. */
+
     fun claimDailyGift(save: SaveData, today: Long): Pair<SaveData, RewardBundle>? {
         val (giftState, reward) = save.dailyGift.claim(today) ?: return null
         var next = save.copy(
@@ -219,7 +219,7 @@ object MetaProgression {
         return next to id.reward
     }
 
-    /** Consume one booster; null when none left. */
+
     fun useBooster(save: SaveData, type: BoosterType): SaveData? {
         val inventory = save.boosters.consume(type) ?: return null
         return save.copy(

@@ -62,17 +62,17 @@ import com.lilyxgame.c.ui.components.RibbonTitle
 import com.lilyxgame.c.ui.components.SpriteIcon
 import com.lilyxgame.c.ui.theme.Gold
 import com.lilyxgame.c.ui.theme.GoldBright
-import com.lilyxgame.c.ui.theme.NeonMagenta
-import com.lilyxgame.c.ui.theme.NeonViolet
+import com.lilyxgame.c.ui.theme.Ember
+import com.lilyxgame.c.ui.theme.ScrimVelvet
 import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.TextLavender
-import com.lilyxgame.c.ui.theme.VaultNight
+import com.lilyxgame.c.ui.theme.TextRose
+import com.lilyxgame.c.ui.theme.TextGlow
 import com.lilyxgame.c.ui.theme.withGlow
 import org.koin.compose.koinInject
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** All full-screen overlays of the gameplay screen, switched by [GamePhase]. */
+
 @Composable
 fun GameOverlays(
     state: GameUiState,
@@ -97,7 +97,7 @@ fun GameOverlays(
         else -> Unit
     }
 
-    // Dialogs that can appear during play.
+
     state.boosterIntro?.let { booster ->
         BoosterIntroDialog(
             booster = booster,
@@ -113,7 +113,7 @@ fun GameOverlays(
     }
 }
 
-// ---------------------------------------------------------------- pre-level
+
 
 @Composable
 private fun PreLevelOverlay(state: GameUiState, onStart: () -> Unit) {
@@ -123,16 +123,16 @@ private fun PreLevelOverlay(state: GameUiState, onStart: () -> Unit) {
                 Text(
                     "LEVEL ${state.level.id}",
                     style = MaterialTheme.typography.labelLarge,
-                    color = TextLavender
+                    color = TextRose
                 )
                 Text(
                     state.level.name,
-                    style = MaterialTheme.typography.displayMedium.withGlow(NeonMagenta, 14f),
+                    style = MaterialTheme.typography.displayMedium.withGlow(TextGlow, 14f),
                     color = GoldBright,
                     textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(12.dp))
-                Text("OBJECTIVES", style = MaterialTheme.typography.labelMedium, color = TextLavender)
+                Text("OBJECTIVES", style = MaterialTheme.typography.labelMedium, color = TextRose)
                 Spacer(Modifier.height(6.dp))
                 for (objective in state.level.objectives) {
                     Text(
@@ -159,7 +159,7 @@ private fun PreLevelOverlay(state: GameUiState, onStart: () -> Unit) {
     }
 }
 
-// -------------------------------------------------------------------- pause
+
 
 @Composable
 private fun PauseOverlay(state: GameUiState, viewModel: GameViewModel, onExit: () -> Unit) {
@@ -168,14 +168,14 @@ private fun PauseOverlay(state: GameUiState, viewModel: GameViewModel, onExit: (
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     "PAUSED",
-                    style = MaterialTheme.typography.displayMedium.withGlow(NeonViolet, 12f),
+                    style = MaterialTheme.typography.displayMedium.withGlow(TextGlow, 12f),
                     color = GoldBright
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "Level ${state.level.id} · ${state.level.name}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = TextLavender,
+                    color = TextRose,
                     textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(16.dp))
@@ -195,9 +195,9 @@ private fun PauseOverlay(state: GameUiState, viewModel: GameViewModel, onExit: (
     }
 }
 
-// ----------------------------------------------------------------- showtime
 
-/** The 1.9s Joker Showtime spectacle: spotlights, sweeping cards, pulsing joker. */
+
+
 @Composable
 private fun ShowtimeOverlay() {
     val transition = rememberInfiniteTransition(label = "showtime")
@@ -216,8 +216,8 @@ private fun ShowtimeOverlay() {
     val entrance = remember { Animatable(0f) }
     LaunchedEffect(Unit) { entrance.animateTo(1f, tween(350, easing = EaseOutBack)) }
 
-    Box(Modifier.fillMaxSize().background(Color(0xB2050010))) {
-        // Rotating magenta spotlights.
+    Box(Modifier.fillMaxSize().background(Color(0xD2140208))) {
+
         Canvas(Modifier.fillMaxSize()) {
             val center = Offset(size.width / 2f, size.height * 0.42f)
             for (i in 0 until 4) {
@@ -225,7 +225,7 @@ private fun ShowtimeOverlay() {
                 val dir = Offset(cos(angle), sin(angle))
                 drawLine(
                     brush = Brush.linearGradient(
-                        listOf(NeonMagenta.copy(alpha = 0.35f), Color.Transparent),
+                        listOf(Ember.copy(alpha = 0.35f), Color.Transparent),
                         start = center,
                         end = center + dir * size.height
                     ),
@@ -236,7 +236,7 @@ private fun ShowtimeOverlay() {
             }
         }
 
-        // Cards sweeping around the edges.
+
         val cardCount = 6
         for (i in 0 until cardCount) {
             val t = (sweep + i.toFloat() / cardCount) % 1f
@@ -273,7 +273,7 @@ private fun ShowtimeOverlay() {
             Spacer(Modifier.height(10.dp))
             Text(
                 "SHOWTIME!",
-                style = MaterialTheme.typography.displayLarge.withGlow(NeonMagenta, 26f),
+                style = MaterialTheme.typography.displayLarge.withGlow(Ember, 26f),
                 fontSize = 44.sp,
                 color = GoldBright,
                 modifier = Modifier.graphicsLayer {
@@ -285,7 +285,7 @@ private fun ShowtimeOverlay() {
     }
 }
 
-// ------------------------------------------------------------------ victory
+
 
 @Composable
 private fun VictoryOverlay(
@@ -320,8 +320,12 @@ private fun VictoryOverlay(
             RibbonTitle("VICTORY!", Modifier.fillMaxWidth(0.62f))
             PanelBox(Modifier.fillMaxWidth(0.9f)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                    // Star frame with animated fill.
-                    Box(Modifier.fillMaxWidth(0.66f).aspectRatio(352f / 214f)) {
+
+
+                    Box(
+                        Modifier.fillMaxWidth(0.78f).aspectRatio(480f / 120f),
+                        contentAlignment = Alignment.Center
+                    ) {
                         Image(
                             painter = painterResource(R.drawable.ui_rating_frame),
                             contentDescription = null,
@@ -329,10 +333,7 @@ private fun VictoryOverlay(
                             contentScale = ContentScale.Fit
                         )
                         Row(
-                            Modifier
-                                .align(Alignment.TopCenter)
-                                .fillMaxWidth(0.98f)
-                                .padding(top = 2.dp),
+                            Modifier.fillMaxWidth(0.72f),
                             horizontalArrangement = Arrangement.SpaceEvenly
                         ) {
                             for (i in 1..3) {
@@ -344,12 +345,11 @@ private fun VictoryOverlay(
                                 ) {
                                     Text(
                                         "★",
-                                        fontSize = 40.sp,
-                                        color = if (earned && shown) GoldBright else Color(0x33FFFFFF),
+                                        fontSize = 30.sp,
+                                        color = if (earned && shown) GoldBright else Color(0x38FFE9A8),
                                         style = MaterialTheme.typography.displayMedium.withGlow(
-                                            if (earned && shown) Color(0xCC7A4A00) else Color.Transparent, 14f
-                                        ),
-                                        modifier = Modifier.offset(y = if (i == 2) (-6).dp else 4.dp)
+                                            if (earned && shown) Color(0xCC3A1000) else Color.Transparent, 14f
+                                        )
                                     )
                                 }
                             }
@@ -359,17 +359,17 @@ private fun VictoryOverlay(
                     Text(
                         "Level ${state.level.id} · ${state.level.name}",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = TextLavender,
+                        color = TextRose,
                         textAlign = TextAlign.Center
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
                         summary.score.toString(),
-                        style = MaterialTheme.typography.displayLarge.withGlow(NeonViolet, 16f),
+                        style = MaterialTheme.typography.displayLarge.withGlow(TextGlow, 16f),
                         color = GoldBright
                     )
                     if (summary.isNewBestScore) {
-                        Text("NEW BEST!", style = MaterialTheme.typography.labelLarge, color = NeonMagenta)
+                        Text("NEW BEST!", style = MaterialTheme.typography.labelLarge, color = Ember)
                     }
                     if (summary.movesBonus > 0) {
                         Text(
@@ -381,12 +381,12 @@ private fun VictoryOverlay(
                     Spacer(Modifier.height(6.dp))
                     Text("+${summary.xpGained} XP", style = MaterialTheme.typography.titleMedium, color = Gold)
                     summary.streakLabel?.let {
-                        Text(it, style = MaterialTheme.typography.labelLarge, color = NeonMagenta)
+                        Text(it, style = MaterialTheme.typography.labelLarge, color = Ember)
                     }
                     for (rank in summary.ranksGained) {
                         Text(
                             "⭐ RANK UP — ${rank.title}!",
-                            style = MaterialTheme.typography.titleMedium.withGlow(NeonMagenta, 10f),
+                            style = MaterialTheme.typography.titleMedium.withGlow(TextGlow, 10f),
                             color = GoldBright,
                             textAlign = TextAlign.Center
                         )
@@ -403,7 +403,7 @@ private fun VictoryOverlay(
                         Text(
                             "Daily challenge complete! Claim it in the Challenges hall.",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = TextLavender,
+                            color = TextRose,
                             textAlign = TextAlign.Center
                         )
                     }
@@ -426,7 +426,7 @@ private fun VictoryOverlay(
     }
 }
 
-// ------------------------------------------------------------------- defeat
+
 
 @Composable
 private fun DefeatOverlay(state: GameUiState, onRetry: () -> Unit, onExit: () -> Unit) {
@@ -449,14 +449,14 @@ private fun DefeatOverlay(state: GameUiState, onRetry: () -> Unit, onExit: () ->
                             "${if (status.done) "✓" else "✗"}  ${status.objective.shortLabel}" +
                                 if (status.done) "" else "  (${status.progress}/${status.objective.target})",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = if (status.done) Color(0xFFB9FFC8) else TextLavender
+                            color = if (status.done) Color(0xFF9BE8B0) else TextRose
                         )
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
                         "Score ${state.score} · Your rank, collection and boosters are safe. Only the streak multiplier resets.",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = TextLavender,
+                        color = TextRose,
                         textAlign = TextAlign.Center
                     )
                     Spacer(Modifier.height(14.dp))
@@ -469,7 +469,7 @@ private fun DefeatOverlay(state: GameUiState, onRetry: () -> Unit, onExit: () ->
     }
 }
 
-// ------------------------------------------------------------------ dialogs
+
 
 @Composable
 private fun BoosterIntroDialog(
@@ -482,7 +482,7 @@ private fun BoosterIntroDialog(
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     booster.displayName,
-                    style = MaterialTheme.typography.displayMedium.withGlow(NeonViolet, 12f),
+                    style = MaterialTheme.typography.displayMedium.withGlow(TextGlow, 12f),
                     color = GoldBright,
                     textAlign = TextAlign.Center
                 )
@@ -509,7 +509,7 @@ private fun ExtraMovesDialog(onAccept: () -> Unit, onDecline: () -> Unit) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     "OUT OF MOVES!",
-                    style = MaterialTheme.typography.displayMedium.withGlow(NeonMagenta, 12f),
+                    style = MaterialTheme.typography.displayMedium.withGlow(TextGlow, 12f),
                     color = GoldBright
                 )
                 Spacer(Modifier.height(8.dp))
@@ -528,7 +528,7 @@ private fun ExtraMovesDialog(onAccept: () -> Unit, onDecline: () -> Unit) {
     }
 }
 
-// -------------------------------------------------------------------- scrim
+
 
 @Composable
 private fun Scrim(content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit) {
@@ -536,8 +536,8 @@ private fun Scrim(content: @Composable androidx.compose.foundation.layout.BoxSco
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xB8100422))
-            .clickable(interaction, null) { /* swallow taps */ },
+            .background(ScrimVelvet)
+            .clickable(interaction, null) {  },
         contentAlignment = Alignment.Center,
         content = content
     )

@@ -50,15 +50,17 @@ import com.lilyxgame.c.game.level.Levels
 import com.lilyxgame.c.presentation.AppViewModel
 import com.lilyxgame.c.ui.components.CircleGlyphButton
 import com.lilyxgame.c.ui.components.StarRow
+import com.lilyxgame.c.ui.theme.CardVelvet
 import com.lilyxgame.c.ui.theme.Gold
 import com.lilyxgame.c.ui.theme.GoldBright
 import com.lilyxgame.c.ui.theme.TextCream
-import com.lilyxgame.c.ui.theme.TextLavender
-import com.lilyxgame.c.ui.theme.VaultNight
+import com.lilyxgame.c.ui.theme.TextRose
+import com.lilyxgame.c.ui.theme.VelvetNight
+import com.lilyxgame.c.ui.theme.TextGlow
 import com.lilyxgame.c.ui.theme.withGlow
 import org.koin.androidx.compose.koinViewModel
 
-/** The vault map: chapters, level pedestals, star gates and milestone chests. */
+
 @Composable
 fun MapScreen(onBack: () -> Unit, onPlayLevel: (Int) -> Unit) {
     val viewModel: AppViewModel = koinViewModel()
@@ -75,7 +77,7 @@ fun MapScreen(onBack: () -> Unit, onPlayLevel: (Int) -> Unit) {
         label = "nodePulse"
     )
 
-    // Scroll to the current level's chapter once.
+
     LaunchedEffect(Unit) {
         val current = progress.currentLevel
         val chapterIndex = (current - 1) / Chapters.LEVELS_PER_CHAPTER
@@ -83,14 +85,18 @@ fun MapScreen(onBack: () -> Unit, onPlayLevel: (Int) -> Unit) {
         listState.scrollToItem((chapterIndex * 7 + row).coerceAtLeast(0))
     }
 
-    Box(Modifier.fillMaxSize().background(VaultNight)) {
+    Box(Modifier.fillMaxSize().background(VelvetNight)) {
         Image(
             painter = painterResource(R.drawable.bg_vault_map),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
-            alpha = 0.92f
+            alpha = 0.55f
         )
+
+
+
+        Box(Modifier.fillMaxSize().background(Color(0x8C1B0410)))
 
         Column(
             Modifier
@@ -98,19 +104,19 @@ fun MapScreen(onBack: () -> Unit, onPlayLevel: (Int) -> Unit) {
                 .statusBarsPadding()
                 .navigationBarsPadding()
         ) {
-            // Header.
+
             Row(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 14.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                CircleGlyphButton("‹", onBack, Modifier.width(46.dp), fontScale = 1.4f)
+                CircleGlyphButton("‹", onBack, Modifier.width(42.dp), fontScale = 1.3f)
                 Spacer(Modifier.weight(1f))
                 Row(
                     Modifier
                         .clip(RoundedCornerShape(14.dp))
-                        .background(Color(0xCC190A30))
+                        .background(CardVelvet)
                         .padding(horizontal = 14.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -124,7 +130,7 @@ fun MapScreen(onBack: () -> Unit, onPlayLevel: (Int) -> Unit) {
                 }
             }
 
-            // Star chest strip.
+
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -159,7 +165,7 @@ fun MapScreen(onBack: () -> Unit, onPlayLevel: (Int) -> Unit) {
                         Text(
                             "★${chest.starsRequired}",
                             style = MaterialTheme.typography.labelSmall,
-                            color = if (claimable) GoldBright else TextLavender
+                            color = if (claimable) GoldBright else TextRose
                         )
                     }
                 }
@@ -178,26 +184,29 @@ fun MapScreen(onBack: () -> Unit, onPlayLevel: (Int) -> Unit) {
                         Column(
                             Modifier
                                 .fillMaxWidth()
-                                .padding(top = 14.dp, bottom = 2.dp),
+                                .padding(top = 14.dp, bottom = 2.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(CardVelvet)
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
                                 "Chapter ${chapter.index + 1} — ${chapter.name}",
-                                style = MaterialTheme.typography.titleLarge.withGlow(VaultNight, 10f),
-                                color = if (unlocked) GoldBright else TextLavender,
+                                style = MaterialTheme.typography.titleLarge.withGlow(TextGlow, 10f),
+                                color = if (unlocked) GoldBright else TextRose,
                                 textAlign = TextAlign.Center
                             )
                             Text(
                                 if (unlocked) chapter.tagline
                                 else "Locked — needs ${chapter.starsRequired}★ and the previous vault",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = TextLavender,
+                                color = TextRose,
                                 textAlign = TextAlign.Center
                             )
                             Text(
                                 "${progress.completedInChapter(chapter.index)}/${Chapters.LEVELS_PER_CHAPTER} cleared",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = TextLavender
+                                color = TextRose.copy(alpha = 0.85f)
                             )
                         }
                     }
@@ -260,21 +269,22 @@ private fun LevelNode(
                 contentDescription = "Level $levelId",
                 modifier = Modifier
                     .fillMaxWidth()
-                    .aspectRatio(329f / 178f),
+                    .aspectRatio(480f / 190f),
                 contentScale = ContentScale.Fit
             )
+
             Text(
                 text = if (unlocked) levelId.toString() else "🔒",
-                style = MaterialTheme.typography.displayMedium.withGlow(VaultNight, 8f),
+                style = MaterialTheme.typography.displayMedium.withGlow(TextGlow, 8f),
                 color = if (isCurrent) GoldBright else TextCream,
-                modifier = Modifier.padding(bottom = 10.dp)
+                modifier = Modifier.padding(bottom = 18.dp)
             )
         }
         StarRow(stars, starSize = 16.dp)
         Text(
             level.name,
-            style = MaterialTheme.typography.labelSmall,
-            color = TextLavender,
+            style = MaterialTheme.typography.labelSmall.withGlow(TextGlow, 6f),
+            color = if (unlocked) TextCream else TextRose,
             textAlign = TextAlign.Center,
             maxLines = 1
         )

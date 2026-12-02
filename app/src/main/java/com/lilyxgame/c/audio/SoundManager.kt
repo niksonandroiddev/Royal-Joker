@@ -5,11 +5,11 @@ import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.media.SoundPool
 
-/**
- * Every sound hook in the game. Files are looked up by name in res/raw; hooks
- * that have no matching file are silently skipped, so the game works with any
- * subset of audio resources present (including none).
- */
+
+
+
+
+
 enum class Sfx(val resName: String) {
     CLICK("sfx_click"),
     SELECT("sfx_select"),
@@ -56,7 +56,7 @@ class SoundManager(private val context: Context) {
         }
     }
 
-    /** Play a sound hook. [pitch] lets chain selection ramp upward musically. */
+
     fun play(sfx: Sfx, volume: Float = 1f, pitch: Float = 1f) {
         if (!soundEnabled) return
         val id = loaded[sfx] ?: return
@@ -70,7 +70,7 @@ class SoundManager(private val context: Context) {
     }
 }
 
-/** Looping background music; safe no-op when the track is absent. */
+
 class MusicManager(private val context: Context) {
 
     private var player: MediaPlayer? = null

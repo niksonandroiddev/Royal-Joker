@@ -2,7 +2,7 @@ package com.lilyxgame.c.domain
 
 import com.lilyxgame.c.game.model.JewelColor
 
-/** Per-jewel collection statistics shown in the Jewel Collection. */
+
 data class JewelStats(
     val discovered: Boolean = false,
     val collected: Int = 0,
@@ -12,7 +12,7 @@ data class JewelStats(
 }
 
 object JewelMastery {
-    /** Collected-jewel thresholds for mastery levels I..IV. */
+
     val thresholds = listOf(50, 250, 1000, 5000)
 
     const val MAX_LEVEL = 4
@@ -35,7 +35,7 @@ object JewelMastery {
         else -> "Grandmaster IV"
     }
 
-    /** Reward for reaching a mastery milestone (level 1..4). */
+
     fun rewardFor(level: Int): RewardBundle = when (level) {
         1 -> RewardBundle(xp = 40)
         2 -> RewardBundle(xp = 80, boosters = mapOf(BoosterType.SHUFFLE_CARDS to 1))
@@ -46,7 +46,7 @@ object JewelMastery {
 
 data class CollectionState(
     val stats: Map<JewelColor, JewelStats> = emptyMap(),
-    /** Bonus points granted by rewards; they count toward overall collection score. */
+
     val bonusPoints: Int = 0
 ) {
     operator fun get(color: JewelColor): JewelStats = stats[color] ?: JewelStats()
@@ -54,7 +54,7 @@ data class CollectionState(
     val discoveredCount: Int get() = JewelColor.entries.count { this[it].discovered }
     val totalCollected: Int get() = stats.values.sumOf { it.collected } + bonusPoints
 
-    /** Record cleared jewels; returns the new state plus any mastery levels crossed. */
+
     fun record(color: JewelColor, count: Int, chainLength: Int): Pair<CollectionState, List<Int>> {
         val before = this[color]
         val after = JewelStats(
@@ -66,6 +66,6 @@ data class CollectionState(
         return copy(stats = stats + (color to after)) to crossed
     }
 
-    /** A jewel family is mastered when it reaches Virtuoso III. */
+
     val masteredFamilies: Int get() = stats.values.count { it.masteryLevel >= 3 }
 }

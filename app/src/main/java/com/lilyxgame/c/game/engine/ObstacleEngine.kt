@@ -6,28 +6,28 @@ import com.lilyxgame.c.game.model.LockType
 import com.lilyxgame.c.game.model.Piece
 import com.lilyxgame.c.game.model.Position
 
-/**
- * Damage rules for the vault's obstacles.
- *
- *  - Cracked tiles lose 1 hp when a piece is cleared on them, 2 hp under a blast.
- *  - Chains (1 hp) and padlocks (2 hp) lose 1 hp per orthogonally adjacent clear;
- *    a direct blast destroys the lock outright.
- *  - Envelopes open from one adjacent clear or any blast.
- */
+
+
+
+
+
+
+
+
 object ObstacleEngine {
 
     data class Damage(
         val board: Board,
-        /** Locks that took damage but survived (wobble them). */
+
         val damagedLocks: Set<Position>,
-        /** Locks fully destroyed. */
+
         val brokenChains: Set<Position>,
         val brokenPadlocks: Set<Position>,
-        /** Cracked tiles fully destroyed. */
+
         val brokenTiles: Set<Position>,
-        /** Cracked tiles damaged but still present. */
+
         val damagedTiles: Set<Position>,
-        /** Envelopes that popped open. */
+
         val envelopesOpened: Set<Position>
     ) {
         val any: Boolean
@@ -36,10 +36,10 @@ object ObstacleEngine {
                 damagedTiles.isNotEmpty() || envelopesOpened.isNotEmpty()
     }
 
-    /**
-     * @param cleared cells whose piece was just cleared (chain members or blast victims)
-     * @param blasted cells directly struck by a special blast
-     */
+
+
+
+
     fun applyDamage(board: Board, cleared: Set<Position>, blasted: Set<Position>): Damage {
         val changes = mutableMapOf<Position, Cell>()
         fun current(pos: Position): Cell = changes[pos] ?: board[pos]
@@ -51,7 +51,7 @@ object ObstacleEngine {
         val damagedTiles = mutableSetOf<Position>()
         val envelopesOpened = mutableSetOf<Position>()
 
-        // 1. Cracked tiles under cleared pieces / blasts.
+
         for (pos in cleared + blasted) {
             val cell = current(pos)
             if (cell.tileHp > 0) {
@@ -62,8 +62,8 @@ object ObstacleEngine {
             }
         }
 
-        // 2. Locks and envelopes hit by adjacency. Each neighboring cleared cell
-        //    contributes one hit, so a padlock between two cleared jewels opens at once.
+
+
         val adjacencyHits = mutableMapOf<Position, Int>()
         for (pos in cleared) {
             for (n in board.neighbors4(pos)) {
@@ -94,7 +94,7 @@ object ObstacleEngine {
             }
         }
 
-        // 3. Direct blast on locked cells / envelopes not adjacent to a clear.
+
         for (pos in blasted) {
             if (pos in cleared) continue
             val cell = current(pos)
